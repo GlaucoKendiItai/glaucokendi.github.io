@@ -329,12 +329,32 @@ footer {
     font-weight: 700;
 }
 
+.period-wrapper {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
 .job-period {
     font-size: 0.85rem;
     color: var(--primary-accent);
     font-weight: 600;
     background-color: #eff6ff;
     padding: 0.25rem 0.6rem;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.job-months {
+    font-size: 0.8rem;
+    color: var(--text-main);
+    font-weight: 600;
+    background-color: #f1f5f9;
+    border: 1px solid var(--border-color);
+    padding: 0.2rem 0.55rem;
     border-radius: 4px;
 }
 
@@ -365,6 +385,110 @@ footer {
 
 .client-name i {
     color: #3182ce;
+}
+
+/* Linha do tempo interna de cargos ocupados dentro de cada experiência */
+.role-timeline-box {
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--primary-accent);
+    border-radius: 6px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.15rem;
+}
+
+.role-timeline-heading {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-light);
+    margin-bottom: 0.65rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.role-timeline-heading i {
+    color: var(--primary-accent);
+}
+
+.role-timeline-list {
+    list-style: none;
+    position: relative;
+    padding-left: 1.1rem;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.role-timeline-list::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 6px;
+    bottom: 6px;
+    width: 2px;
+    background-color: #cbd5e1;
+}
+
+.role-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+}
+
+.role-timeline-marker {
+    position: absolute;
+    left: -1.1rem;
+    top: 5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--primary-accent);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1.5px var(--primary-accent);
+}
+
+.role-timeline-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.4rem 0.75rem;
+}
+
+.role-timeline-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.role-timeline-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.role-timeline-period {
+    color: var(--text-light);
+    font-weight: 500;
+}
+
+.role-timeline-duration {
+    background-color: #eff6ff;
+    color: var(--primary-accent);
+    border: 1px solid #bfdbfe;
+    padding: 0.12rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .job-description {
@@ -1292,6 +1416,11 @@ footer {
         align-items: flex-start;
     }
 
+    .role-timeline-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
     .academic-grid {
         grid-template-columns: 1fr;
     }
@@ -1395,7 +1524,7 @@ footer {
     }
 
     .section-title i {
-        display: none !important; /* Oculta ícones na impressão para manter padrão limpo */
+        display: none !important;
     }
 
     /* Resumo Profissional */
@@ -1414,7 +1543,7 @@ footer {
 
     .timeline::before,
     .timeline-dot {
-        display: none !important; /* Oculta linha vertical e pontos da timeline */
+        display: none !important;
     }
 
     .timeline-item {
@@ -1441,11 +1570,26 @@ footer {
         color: #0f172a !important;
     }
 
+    .period-wrapper {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+    }
+
     .job-period {
         font-size: 8pt !important;
         font-weight: 700 !important;
         color: #334155 !important;
         background: none !important;
+        padding: 0 !important;
+    }
+
+    .job-months {
+        font-size: 7.5pt !important;
+        font-weight: 600 !important;
+        color: #475569 !important;
+        background: none !important;
+        border: none !important;
         padding: 0 !important;
     }
 
@@ -1460,6 +1604,33 @@ footer {
 
     .company-name i, .client-name i {
         display: none !important;
+    }
+
+    /* Linha do tempo por cargo na impressão */
+    .role-timeline-box {
+        background: transparent !important;
+        border: 1px solid #cbd5e1 !important;
+        border-left: 2px solid #0f172a !important;
+        padding: 4px 8px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .role-timeline-heading {
+        font-size: 7pt !important;
+        margin-bottom: 3px !important;
+    }
+
+    .role-timeline-title {
+        font-size: 8pt !important;
+    }
+
+    .role-timeline-meta,
+    .role-timeline-duration {
+        font-size: 7.5pt !important;
+        background: none !important;
+        border: none !important;
+        padding: 0 !important;
+        color: #334155 !important;
     }
 
     /* Expansão e Ajuste das Descrições do Cargo */
@@ -1557,9 +1728,10 @@ footer {
         display: none !important;
     }
 }
+
 /* ==========================================================================
    Estilos do Novo Bloco: Tempo de Experiência por Cargo
-   ================================================================          */
+   ========================================================================== */
 
 #experiencia-por-cargo-container {
     margin-top: 2rem;
@@ -1609,6 +1781,7 @@ footer {
     color: var(--primary-accent, #2563eb);
     font-size: 1rem;
 }
+
 .footer-bottom {
     margin-top: 15px;
     padding-top: 10px;
@@ -1621,3 +1794,4 @@ footer {
     color: #a0aec0;
     letter-spacing: 0.5px;
 }
+/* fim do codigo */

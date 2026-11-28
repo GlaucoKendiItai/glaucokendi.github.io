@@ -5,6 +5,12 @@
         "Scrum Master"
       ],
       "periodo": "Out de 2026 – Até momento",
+      "cargosDetalhados": [
+        {
+          "titulo": "Scrum Master",
+          "periodo": "Out de 2026 – Até momento"
+        }
+      ],
       "tempo": "1 mês",
       "empresa": "Certsys",
       "cliente": "Caixa Economica Federal (CEF)",
@@ -15,7 +21,6 @@
         "A condução prática de cerimônias ágeis com foco no objetivo, facilitação ativa e respeito ao timebox para gerar valor contínuo. Sprint Planning Sprint Review e Sprint Retrospective alem da condução das Daily e analisar processos, ferramentas e relações humanas para definir ações concretas de melhoria para os próximos ciclos, bem como remoção de impedimentos.",
         "◼ Análise de Requisitos & Apoio ao PO:",
         "Elicitação e escrita de Histórias de Usuário (HU), especificação de regras de negócio e documentação funcional. Suporte estratégico ao Product Owner na gestão, refinamento e priorização contínua do Backlog."
-        
       ],
       "tags": [
         { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
@@ -40,6 +45,16 @@
         "Gerente de Projetos"
       ],
       "periodo": "Set de 2025 – Out de 2026",
+      "cargosDetalhados": [
+        {
+          "titulo": "Scrum Master",
+          "periodo": "Set de 2025 – Out de 2026"
+        },
+        {
+          "titulo": "Gerente de Projetos",
+          "periodo": "Jun de 2026 – Out de 2026"
+        }
+      ],
       "tempo": "1 ano e 1 mês",
       "empresa": "QINTESS",
       "cliente": "Minist. da Justiça e Segurança Pública (MJSP)",
@@ -90,7 +105,25 @@
         "Analista de Requisitos e Negócios",
         "Product Owner (PO)"
       ],
-      "periodo": "Out de 2025 – Out de 2026",
+      "periodo": "Out de 2025 – Nov de 2026",
+      "cargosDetalhados": [
+        {
+          "titulo": "Gerente de projetos",
+          "periodo": "Out de 2025 – Nov de 2026"
+        },
+        {
+          "titulo": "Scrum Master",
+          "periodo": "Out de 2025 – Nov de 2026"
+        },
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Out de 2025 – Nov de 2026"
+        },
+        {
+          "titulo": "Product Owner (PO)",
+          "periodo": "Out de 2025 – Nov de 2026"
+        }
+      ],
       "tempo": "1 ano",
       "empresa": "FioTEC (RPA)",
       "cliente": "Minist. da Saúde (MS)",
@@ -135,7 +168,25 @@
         "Analista de Requisitos e Negócios",
         "Product Owner (PO)"
       ],
-      "periodo": "Abril de 2021 – maio de 2025",
+      "periodo": "Abr de 2021 – Mai de 2025",
+      "cargosDetalhados": [
+        {
+          "titulo": "Scrum Master",
+          "periodo": "Abr de 2021 – Mai de 2025"
+        },
+        {
+          "titulo": "Gerente de Projetos Ágeis",
+          "periodo": "Abr de 2021 – Mai de 2025"
+        },
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Abr de 2021 – Jun de 2022"
+        },
+        {
+          "titulo": "Product Owner (PO)",
+          "periodo": "Abr de 2021 – Jun de 2022"
+        }
+      ],
       "tempo": "4 anos e 2 meses",
       "empresa": "GLOBAL HITSS",
       "cliente": "Minist. do Desenvolvimento Social (MDS) / Minist. da Agricultura (MAPA) / Minist. da Pesca (MPA) / Defensoria Pública da União (DPU)",
@@ -187,7 +238,17 @@
         "Analista de Governança e Compliance",
         "Analista de Requisitos e Negócios"
       ],
-      "periodo": "fevereiro de 2021 – abril de 2021",
+      "periodo": "Fev de 2021 – Abr de 2021",
+      "cargosDetalhados": [
+        {
+          "titulo": "Analista de Governança e Compliance",
+          "periodo": "Fev de 2021 – Abr de 2021"
+        },
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Fev de 2021 – Abr de 2021"
+        }
+      ],
       "tempo": "3 meses",
       "empresa": "DATAINFO SOLUÇÕES EM TI",
       "cliente": "Minist. do Desenvolvimento Social (MDS)",
@@ -227,7 +288,21 @@
         "Gerente de projetos",
         "Product Owner (PO)"
       ],
-      "periodo": "agosto de 2018 – novembro de 2020",
+      "periodo": "Ago de 2018 – Nov de 2020",
+      "cargosDetalhados": [
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Ago de 2018 – Nov de 2019"
+        },
+        {
+          "titulo": "Gerente de projetos",
+          "periodo": "Ago de 2020 – Nov de 2020"
+        },
+        {
+          "titulo": "Product Owner (PO)",
+          "periodo": "Set de 2019 – Nov de 2020"
+        }
+      ],
       "tempo": "2 anos e 4 meses",
       "empresa": "MONTREAL",
       "cliente": "Minist. do Desenvolvimento Social (MDS)",
@@ -267,7 +342,13 @@
       "cargo": [
         "Analista de Requisitos e Negócios"
       ],
-      "periodo": "julho de 2018 – agosto de 2018",
+      "periodo": "Jul de 2018 – Ago de 2018",
+      "cargosDetalhados": [
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Jul de 2018 – Ago de 2018"
+        }
+      ],
       "tempo": "1 mês",
       "empresa": "VERT INTEGRADORA DE TI",
       "cliente": "Defensoria Pública da União (DPU)",
@@ -298,7 +379,21 @@
         "Gerente de projetos",
         "Coordenador"
       ],
-      "periodo": "maio de 2012 – janeiro de 2018",
+      "periodo": "Mai de 2012 – Jan de 2018",
+      "cargosDetalhados": [
+        {
+          "titulo": "Analista de Sistemas",
+          "periodo": "Mai de 2012 – Abr de 2014"
+        },
+        {
+          "titulo": "Gerente de projetos",
+          "periodo": "Abr de 2014 – Fev de 2015"
+        },
+        {
+          "titulo": "Coordenador",
+          "periodo": "Fev de 2015 – Jan de 2018"
+        }
+      ],
       "tempo": "5 anos e 8 meses",
       "empresa": "CTIS TECNOLOGIA",
       "cliente": "CTIS / SONDA",
@@ -330,10 +425,25 @@
     },
     {
       "cargo": [
+        "Suporte Técnico",
         "Analista de Sistemas",
         "Analista de Requisitos e Negócios"
       ],
-      "periodo": "dezembro de 2008 – abril de 2012",
+      "periodo": "Dez de 2008 – Abr de 2012",
+      "cargosDetalhados": [
+        {
+          "titulo": "Suporte Técnico",
+          "periodo": "Dez de 2008 – Abr de 2010"
+        },
+        {
+          "titulo": "Analista de Sistemas",
+          "periodo": "Abr de 2010 – Mai de 2011"
+        },
+        {
+          "titulo": "Analista de Requisitos e Negócios",
+          "periodo": "Mai de 2011 – Abr de 2012"
+        }
+      ],
       "tempo": "3 anos e 4 meses",
       "empresa": "Universidade de Brasília (UnB)",
       "cliente": "Universidade de Brasília (UnB)",
@@ -368,6 +478,12 @@
         "Conselheiro Tutelar"
       ],
       "periodo": "abril de 2007 – janeiro de 2008",
+      "cargosDetalhados": [
+        {
+          "titulo": "Conselheiro Tutelar",
+          "periodo": "abril de 2007 – janeiro de 2008"
+        }
+      ],
       "tempo": "9 meses",
       "empresa": "Prefeitura Municipal de Arapoti",
       "cliente": "Conselho Tutelar de Arapoti",
@@ -385,6 +501,12 @@
         "Atendente Tele operador"
       ],
       "periodo": "novembro de 2005 – janeiro de 2007",
+      "cargosDetalhados": [
+        {
+          "titulo": "Atendente Tele operador",
+          "periodo": "novembro de 2005 – janeiro de 2007"
+        }
+      ],
       "tempo": "1 ano e 2 meses",
       "empresa": "Direta Consultoria, Assessoria e Serv. de Informática",
       "cliente": "Detran-PR",
@@ -403,6 +525,12 @@
         "Técnico de redes"
       ],
       "periodo": "maio de 2005 – outubro de 2005",
+      "cargosDetalhados": [
+        {
+          "titulo": "Técnico de redes",
+          "periodo": "maio de 2005 – outubro de 2005"
+        }
+      ],
       "tempo": "5 meses",
       "empresa": "NET-CTI Provedor de internet",
       "cliente": "Capal, Carteira de Clientes",
