@@ -124,6 +124,8 @@
     { "id": 86, "categoria_id": "cat_soft", "nome": "Desenvolvimento de Carreira" },
     { "id": 87, "categoria_id": "cat_soft", "nome": "Atendimento ao Usuário" },
     { "id": 88, "categoria_id": "cat_soft", "nome": "Comunicativo" },
-    { "id": 89, "categoria_id": "cat_soft", "nome": "Atendimento ao Cliente" }
+    { "id": 89, "categoria_id": "cat_soft", "nome": "Atendimento ao Cliente" },
+    { "id": 89, "categoria_id": "cat_soft", "nome": "Atendimento ao Cliente" },
+    { "id": 90, "categoria_id": "cat_soft", "nome": "Atividades Administrativas" }
   ]
 }
