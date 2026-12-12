@@ -2,40 +2,49 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
+    <!-- Garante responsividade adequada em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Glauco Kendi Itai - Portfólio Profissional</title>
+
+    <!-- Importação da fonte Inter (Google Fonts) e biblioteca de ícones Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Folha de estilos global -->
     <link rel="stylesheet" href="style.css">
+    
+    <!-- Script específico da página inicial (executado após o carregamento do HTML com 'defer') -->
     <script src="indexscript.js" defer></script>
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Placeholder onde o arquivo header.html será injetado via script-contatos.js -->
     <header>
         <div id="header-holder"></div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Seção Hero (Destaque principal com foto, nome, título e botão para o CV) -->
     <section class="hero">
         <div class="hero-content">
             <div class="profile-img-placeholder">
                 <img id="hero-img" src="ativos/imagem-3x4.jpg" alt="GKRI" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover;">
             </div>
+            <!-- Campos preenchidos dinamicamente via dadosindex.json -->
             <h1 id="hero-nome"></h1>
             <p id="hero-titulo"></p>
             <a id="hero-cv" href="#" class="hero-btn"><i class="fa-solid fa-file-lines"></i> Meu Currículo</a>
         </div>
     </section>
 
-    <!-- Main Content -->
+    <!-- Conteúdo Principal -->
     <main class="container">
+        <!-- Card de Biografia / Resumo -->
         <div class="card">
             <h2 class="section-title"><i class="fa-solid fa-id-card"></i> Sobre Mim</h2>
             <div class="bio-text" id="sobre-mim-container"></div>
         </div>
 
-        <!-- Highlight Grid -->
+        <!-- Grid de Destaques (Metodologias e Gestão) -->
         <div class="grid-cards">
             <div class="info-box">
                 <h3><i class="fa-solid fa-diagram-project"></i> Metodologias & Frameworks</h3>
@@ -50,9 +59,9 @@
             </div>
         </div>
 
-        <!-- Seção de 2 colunas -->
+        <!-- Grid de 2 Colunas: Informações adicionais de perfil e objetivos -->
         <div class="grid-cards">
-            <!-- Coluna 1 -->
+            <!-- Coluna 1: Idiomas e Dados Complementares -->
             <div class="card">
                 <h2 class="section-title"><i class="fa-solid fa-language"></i> Idiomas</h2>
                 <div id="idiomas-container"></div>
@@ -63,7 +72,7 @@
                 <ul class="cert-details" id="dados-comp-container"></ul>
             </div>
 
-            <!-- Coluna 2 -->
+            <!-- Coluna 2: Cargos Desejados e Objetivos -->
             <div class="card">
                 <h2 class="section-title"><i class="fa-solid fa-globe"></i> Cargos desejados</h2>
                 <div class="tags-container" style="margin-bottom: 20px;" id="cargos-container"></div>
@@ -76,12 +85,12 @@
         </div>
     </main>
 
-    <!-- Footer Section -->
+    <!-- Placeholder onde o arquivo footer.html será injetado -->
     <footer>
         <div id="footer-holder"></div>
     </footer>
 
-     <!-- chama header e footer -->
+    <!-- Script responsável por carregar os componentes compartilhados (header/footer) e contatos -->
     <script src="script-contatos.js" defer></script>
 
 </body>

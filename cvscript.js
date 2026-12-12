@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Configuração do botão de visualização/geração do PDF em nova aba
+    // Intercepta o clique no botão de PDF para abrir o arquivo estático em uma nova aba de forma segura
     const btnPdf = document.querySelector('.print-btn');
     if (btnPdf) {
         btnPdf.addEventListener('click', (event) => {
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Busca os dados do perfil, experiências, formações/certificações e dados indexados
+    // Carrega simultaneamente os 3 arquivos JSON necessários para montar o currículo completo
     Promise.all([
         fetch('dadosindex.json').then(res => res.json()),
         fetch('dados-historico.json').then(res => res.json()),
@@ -19,7 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ])
     .then(([dadosIndex, dadosExperiencias, dadosCertificacoes]) => {
         
-        // 1. Preenchimento do Perfil
+        // 1. Preenchimento dos dados pessoais e de contato no cabeçalho do CV
         const perfil = dadosIndex.perfil;
         document.getElementById('cv-nome').textContent = perfil.nome;
         document.getElementById('cv-cargo').textContent = perfil.titulo;
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
         emailElem.href = `mailto:${perfil.email}`;
         document.getElementById('cv-telefone').textContent = perfil.telefone;
 
-        // Resumo Profissional (Sobre Mim)
+        // Renderiza os parágrafos do Resumo Profissional
         const sobreContainer = document.getElementById('cv-sobre-mim');
         if (sobreContainer) {
             sobreContainer.innerHTML = '';
@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 2. Preenchimento do Histórico Profissional
+        // 2. Preenchimento da Linha do Tempo do Histórico Profissional
         const historicoContainer = document.getElementById('cv-historico-container');
         if (historicoContainer && dadosExperiencias.experiencias) {
             historicoContainer.innerHTML = '';
@@ -50,16 +50,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const item = document.createElement('div');
                 item.className = 'timeline-item';
 
-                // Parágrafos descritivos em linhas separadas
+                // Converte o array de descrições em parágrafos HTML
                 const descricoesHTML = exp.descricoes
                     .map(desc => `<p class="job-description">${desc}</p>`)
                     .join('');
 
-                // Tags / Competências da vaga
+                // Gera as pílulas (tags) de competências com suas respectivas classes de cor
                 const tagsHTML = exp.tags
                     ? exp.tags.map(t => `<span class="tag-pill ${t.classe || ''}">${t.nome}</span>`).join(' ')
                     : '';
 
+                // ID único para controlar o acordeão (expandir/recolher) de cada experiência
                 const detailsContainerId = `details-wrapper-${index}`;
 
                 item.innerHTML = `
@@ -82,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             </button>
                         </div>
 
+                        <!-- Conteúdo detalhado inicia recolhido (classe 'collapsed') na visualização web -->
                         <div id="${detailsContainerId}" class="job-details-wrapper collapsed">
                             <div class="job-descriptions-wrapper">
                                 ${descricoesHTML}
@@ -100,7 +102,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 3. Preenchimento da Formação Acadêmica
+        // 3. Preenchimento dos cards de Formação Acadêmica
         const formacaoContainer = document.getElementById('cv-formacao-container');
         if (formacaoContainer && dadosCertificacoes.formacaoAcademica) {
             formacaoContainer.innerHTML = '';
@@ -123,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 4. Preenchimento de Cursos e Certificações
+        // 4. Preenchimento das badges de Cursos e Certificações
         const certificacoesContainer = document.getElementById('cv-certificacoes-container');
         if (certificacoesContainer && dadosCertificacoes.certificacoes) {
             certificacoesContainer.innerHTML = '';
@@ -138,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 5. Preenchimento de Objetivos
+        // 5. Preenchimento da lista de Objetivos
         const objetivosContainer = document.getElementById('cv-objetivos-container');
         if (objetivosContainer && dadosIndex.objetivos) {
             objetivosContainer.innerHTML = '';
@@ -146,15 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
             dadosIndex.objetivos.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'objetivo-item';
-
-                div.innerHTML = `
-                    <i class="fa-solid ${item.icone}"></i> <span>${item.texto}</span>
-                `;
+                div.innerHTML = `<i class="fa-solid ${item.icone}"></i> <span>${item.texto}</span>`;
                 objetivosContainer.appendChild(div);
             });
         }
 
-        // 6. Preenchimento de Cargos Desejados
+        // 6. Preenchimento das tags de Cargos Desejados
         const cargosDesejadosContainer = document.getElementById('cv-cargos-desejados-container');
         if (cargosDesejadosContainer && dadosIndex.cargosDesejados) {
             cargosDesejadosContainer.innerHTML = '';
@@ -163,12 +162,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 const tag = document.createElement('span');
                 tag.className = 'tag-pill btn-course-tag';
                 tag.textContent = cargo;
-
                 cargosDesejadosContainer.appendChild(tag);
             });
         }
 
-        // 7. Preenchimento de Idiomas
+        // 7. Preenchimento dos Idiomas
         const idiomasContainer = document.getElementById('cv-idiomas-container');
         if (idiomasContainer && dadosIndex.idiomas) {
             idiomasContainer.innerHTML = '';
@@ -176,15 +174,12 @@ document.addEventListener('DOMContentLoaded', () => {
             dadosIndex.idiomas.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'idioma-item';
-
-                div.innerHTML = `
-                    <i class="fa-solid fa-language"></i> <strong>${item.idioma}:</strong> <span>${item.nivel}</span>
-                `;
+                div.innerHTML = `<i class="fa-solid fa-language"></i> <strong>${item.idioma}:</strong> <span>${item.nivel}</span>`;
                 idiomasContainer.appendChild(div);
             });
         }
 
-        // 8. Preenchimento de Dados Complementares
+        // 8. Preenchimento dos Dados Complementares
         const dadosComplementaresContainer = document.getElementById('cv-dados-complementares-container');
         if (dadosComplementaresContainer && dadosIndex.dadosComplementares) {
             dadosComplementaresContainer.innerHTML = '';
@@ -192,15 +187,12 @@ document.addEventListener('DOMContentLoaded', () => {
             dadosIndex.dadosComplementares.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'complementar-item';
-
-                div.innerHTML = `
-                    <i class="fa-solid ${item.icone}"></i> <span>${item.texto}</span>
-                `;
+                div.innerHTML = `<i class="fa-solid ${item.icone}"></i> <span>${item.texto}</span>`;
                 dadosComplementaresContainer.appendChild(div);
             });
         }
 
-        // 9. Preenchimento do Rodapé
+        // 9. Preenchimento do Rodapé (com fallback entre os JSONs carregados)
         const rodape = dadosCertificacoes.rodape || dadosExperiencias.rodape || {};
         const footerNomeElem = document.getElementById('footer-nome');
         const footerTituloElem = document.getElementById('footer-titulo');
@@ -208,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (footerNomeElem) footerNomeElem.textContent = rodape.nome || perfil.nome;
         if (footerTituloElem) footerTituloElem.textContent = rodape.subtitulo || perfil.titulo;
 
+        // NOTA: No HTML o ID é 'footer-social-container', aqui está 'social-container'
         const socialContainer = document.getElementById('social-container');
         if (socialContainer) {
             socialContainer.innerHTML = '';
@@ -223,7 +216,11 @@ document.addEventListener('DOMContentLoaded', () => {
     .catch(error => console.error('Erro ao carregar os dados do currículo:', error));
 });
 
-// Função Global para Alternar Expandir / Recolher Detalhes
+/**
+ * Alterna a visibilidade (expandir/recolher) dos detalhes de uma experiência profissional.
+ * @param {string} containerId - ID do elemento wrapper que contém as descrições.
+ * @param {HTMLElement} button - Referência ao botão clicado para atualizar texto e ícone.
+ */
 function toggleDetalhes(containerId, button) {
     const wrapper = document.getElementById(containerId);
     const isCollapsed = wrapper.classList.contains('collapsed');
@@ -239,9 +236,10 @@ function toggleDetalhes(containerId, button) {
     }
 }
 
-// Função Global para acionar a impressão/geração em nova janela
+/**
+ * Expande todas as seções recolhidas e dispara a caixa de diálogo de impressão do navegador.
+ */
 function imprimirEmOutraPagina() {
-    // Expande temporariamente os detalhes recolhidos para que apareçam completos no PDF gerado
     const collapsedWrappers = document.querySelectorAll('.job-details-wrapper.collapsed');
     collapsedWrappers.forEach(w => w.classList.remove('collapsed'));
     

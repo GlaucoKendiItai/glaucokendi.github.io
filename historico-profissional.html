@@ -4,23 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Histórico Profissional - Glauco Kendi Itai</title>
-    <!-- Google Fonts & Font Awesome -->
+    <!-- Fontes e Ícones -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS Externo -->
+    <!-- Estilos Globais -->
     <link rel="stylesheet" href="style.css">
-   
-    <!-- Script JS -->
+    <!-- Script responsável por buscar 'dados-historico.json' e montar a linha do tempo -->
     <script src="script-historico.js" defer></script>
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Navegação injetada dinamicamente -->
     <header>
         <div id="header-holder"></div>
     </header>
 
-    <!-- Page Banner -->
+    <!-- Banner de título da página -->
     <section class="hero">
         <div class="hero-content">
             <h1>Histórico Profissional</h1>
@@ -28,17 +27,17 @@
         </div>
     </section>
 
-    <!-- Main Content Container -->
+    <!-- Container principal com a linha do tempo -->
     <main class="container">
         <div class="card">
             <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Experiência Profissional</h2>
 
-            <!-- Timeline Dinâmica consumida via JSON -->
+            <!-- Container alvo onde os itens da timeline serão renderizados via JS -->
             <div class="timeline" id="timeline-container"></div>
         </div>
     </main>
 
-    <!-- Footer Section -->
+    <!-- Rodapé injetado dinamicamente -->
     <footer>
         <div id="footer-holder"></div>
     </footer>

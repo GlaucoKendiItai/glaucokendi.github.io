@@ -1,3 +1,4 @@
+// Inicializa o cálculo e a renderização do tempo acumulado por cargo após o carregamento do DOM
 document.addEventListener('DOMContentLoaded', async () => {
     try {
         const resposta = await fetch('dados-historico.json');
@@ -12,6 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 });
 
+// Dicionário de mapeamento de nomes e abreviações de meses para índices base-0 (0 = Jan, 11 = Dez)
 const MESES_MAP = {
     jan: 0, janeiro: 0,
     fev: 1, fevereiro: 1,
@@ -27,9 +29,16 @@ const MESES_MAP = {
     dez: 11, dezembro: 11
 };
 
+/**
+ * Converte uma string de data (ex: "Jan/2020" ou "Atual") em um objeto { ano, mes }.
+ * @param {string} parteStr - Texto representando o início ou fim do período.
+ * @param {boolean} ehDataFinal - Indica se a string refere-se à data de término.
+ * @returns {{ano: number, mes: number} | null}
+ */
 function parseDataPeriodo(parteStr, ehDataFinal = false) {
     const limpo = parteStr.trim().toLowerCase();
 
+    // Se for data final e indicar vínculo ativo, utiliza o mês e ano atuais do sistema
     if (
         ehDataFinal &&
         (limpo.includes('até momento') ||
@@ -42,9 +51,11 @@ function parseDataPeriodo(parteStr, ehDataFinal = false) {
         return { ano: hoje.getFullYear(), mes: hoje.getMonth() };
     }
 
+    // Extrai o nome do mês e os 4 dígitos do ano via expressão regular
     const match = limpo.match(/([a-zç]+)\s*(?:de|\/|\s|-)*\s*(\d{4})/i);
     if (!match) return null;
 
+    // Remove acentos (ex: "março" -> "marco") para buscar no MESES_MAP
     const chaveMes = match[1].normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const mes = MESES_MAP[chaveMes];
     const ano = parseInt(match[2], 10);
@@ -53,9 +64,16 @@ function parseDataPeriodo(parteStr, ehDataFinal = false) {
     return { ano, mes };
 }
 
+/**
+ * Calcula a duração total em meses de uma faixa de período (ex: "Jan/2021 - Dez/2021").
+ * Utiliza contagem inclusiva (+ 1 mês).
+ * @param {string} periodoStr
+ * @returns {number} Total de meses trabalhados.
+ */
 function calcularMesesDoPeriodo(periodoStr) {
     if (!periodoStr || typeof periodoStr !== 'string') return 0;
 
+    // Divide a string considerando hífen, meia-risca (–) ou travessão (—)
     const partes = periodoStr.split(/\s*[–—-]\s*/);
     if (partes.length < 2) return 0;
 
@@ -64,11 +82,15 @@ function calcularMesesDoPeriodo(periodoStr) {
 
     if (!inicio || !fim) return 0;
 
-    // Mesma regra inclusiva usada em script-historico.js
     const totalMeses = (fim.ano - inicio.ano) * 12 + (fim.mes - inicio.mes) + 1;
     return totalMeses > 0 ? totalMeses : 0;
 }
 
+/**
+ * Formata um número inteiro de meses para texto legível (ex: 26 -> "2 anos e 2 meses").
+ * @param {number} totalMeses
+ * @returns {string}
+ */
 function formatarMesesParaTexto(totalMeses) {
     const anos = Math.floor(totalMeses / 12);
     const meses = totalMeses % 12;
@@ -80,6 +102,11 @@ function formatarMesesParaTexto(totalMeses) {
     return resultado.length > 0 ? resultado.join(' e ') : '0 meses';
 }
 
+/**
+ * Agrupa nomenclaturas semelhantes de cargos sob um título padronizado para consolidar os tempos.
+ * @param {string} tituloOriginal
+ * @returns {string}
+ */
 function padronizarTituloCargo(tituloOriginal) {
     const titulo = tituloOriginal.trim();
     const lower = titulo.toLowerCase();
@@ -100,12 +127,18 @@ function padronizarTituloCargo(tituloOriginal) {
     return titulo;
 }
 
+/**
+ * Percorre todas as experiências do JSON, soma os meses por cargo padronizado
+ * e retorna um objeto ordenado do maior tempo para o menor.
+ * @param {Object} dados - Objeto JSON carregado de dados-historico.json
+ * @returns {Object}
+ */
 function calcularExperienciaPorCargo(dados) {
     const acmCargos = {};
 
     dados.experiencias.forEach(exp => {
-        // Prioriza cargosDetalhados (titulo + periodo específico). 
-        // Faz fallback para exp.cargo + exp.periodo caso algum item futuro não tenha cargosDetalhados.
+        // Utiliza 'cargosDetalhados' caso exista subdivisão de cargos na mesma empresa;
+        // caso contrário, usa o cargo principal e o período geral da experiência.
         const listaCargos = Array.isArray(exp.cargosDetalhados) && exp.cargosDetalhados.length > 0
             ? exp.cargosDetalhados
             : (Array.isArray(exp.cargo) ? exp.cargo : [exp.cargo]).map(titulo => ({
@@ -126,7 +159,7 @@ function calcularExperienciaPorCargo(dados) {
         });
     });
 
-    // Ordena os cargos do maior tempo de experiência para o menor
+    // Ordena as entradas em ordem decrescente de meses acumulados
     const cargosOrdenados = Object.entries(acmCargos)
         .sort(([, mesesA], [, mesesB]) => mesesB - mesesA);
 
@@ -141,6 +174,10 @@ function calcularExperienciaPorCargo(dados) {
     return resultadoFinal;
 }
 
+/**
+ * Injeta os cards de tempo acumulado por cargo no container '#cargoExperienceGrid'.
+ * @param {Object} experienciaAcumulada
+ */
 function renderizarExperienciaPorCargo(experienciaAcumulada) {
     const container = document.getElementById('cargoExperienceGrid');
     if (!container) return;
