@@ -1,153 +1,221 @@
 {
-  "formacaoAcademica": [
+  "config": {
+    "base_url_ativos": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/",
+    "sufixo_url": "?raw=true"
+  },
+  "categorias": [
     {
+      "id": "cat_academica",
+      "titulo": "Formação Acadêmica",
+      "icone": "fa-solid fa-graduation-cap"
+    },
+    {
+      "id": "cat_certificacao",
+      "titulo": "Certificações & Cursos",
+      "icone": "fa-solid fa-certificate"
+    }
+  ],
+  "instituicoes": [
+    { "id": "inst_alvorada", "nome": "Faculdade Alvorada de Informática Processamento de Dados" },
+    { "id": "inst_unieuro", "nome": "Instituto Euro-Americano de Educação, Ciência e Tecnologia S.A" },
+    { "id": "inst_central_minas", "nome": "Instituto Central De Minas Ead" },
+    { "id": "inst_certiprof", "nome": "CertiProf" },
+    { "id": "inst_edit", "nome": "Edit" },
+    { "id": "inst_claro", "nome": "Claro - CapacitaTI" },
+    { "id": "inst_udemy", "nome": "Udemy" },
+    { "id": "inst_douglas_franco", "nome": "Instituto Douglas Franco" },
+    { "id": "inst_gnof", "nome": "Gnof" },
+    { "id": "inst_digitall", "nome": "Digitall do Brasil" },
+    { "id": "inst_hepta", "nome": "Hepta" },
+    { "id": "inst_bradesco", "nome": "Instituto Bradesco" },
+    { "id": "inst_diogo_mariano", "nome": "Diogo Mariano" }
+  ],
+  "modalidades": [
+    { "id": "mod_bacharelado", "descricao": "Graduação Bacharelado" },
+    { "id": "mod_pos", "descricao": "Pós-Graduação" },
+    { "id": "mod_proficiencia", "descricao": "Avaliação de Proficiência" },
+    { "id": "mod_curso_40h", "descricao": "Até 40 horas" }
+  ],
+  "qualificacoes": [
+    {
+      "id": 1,
+      "categoria_id": "cat_academica",
+      "instituicao_id": "inst_alvorada",
+      "modalidade_id": "mod_bacharelado",
       "titulo": "BACHAREL EM SISTEMAS DE INFORMAÇÃO, INFORMATION TECHNOLOGY",
-      "instituicao": "Faculdade Alvorada de Informática Processamento de Dados",
-      "tipo": "Graduação Bacharelado",
       "ano": "2011",
-      "linkDownload": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/ALVORADA.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "ALVORADA.png"
     },
     {
+      "id": 2,
+      "categoria_id": "cat_academica",
+      "instituicao_id": "inst_unieuro",
+      "modalidade_id": "mod_bacharelado",
       "titulo": "BACHAREL EM SISTEMAS DE INFORMAÇÃO",
-      "instituicao": "Instituto Euro-Americano de Educação, Ciência e Tecnologia S.A",
-      "tipo": "Graduação Bacharelado",
       "ano": "2026",
-      "linkDownload": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/UNIEURO.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "UNIEURO.png"
     },
     {
+      "id": 3,
+      "categoria_id": "cat_academica",
+      "instituicao_id": "inst_central_minas",
+      "modalidade_id": "mod_pos",
       "titulo": "GERENCIAMENTO ÁGIL DE PROJETOS",
-      "instituicao": "Instituto Central De Minas Ead",
-      "tipo": "Pós-Graduação",
       "ano": "Em andamento",
-      "linkDownload": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/POS.jpg?raw=true"
-    }
-  ],
-  "certificacoes": [
+      "status": "Em andamento",
+      "arquivo": "POS.jpg"
+    },
     {
+      "id": 4,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_certiprof",
+      "modalidade_id": "mod_proficiencia",
       "titulo": "Scrum Foundation Professional Certificate - (SFPC)",
-      "instituicao": "CertiProf",
-      "duracao": "Avaliação de Proficiência",
       "ano": "2020",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/SFPC.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "SFPC.png"
     },
     {
+      "id": 5,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_certiprof",
+      "modalidade_id": "mod_proficiencia",
       "titulo": "Business Intelligence Foundation Professional Certification (BIFPC)",
-      "instituicao": "CertiProf",
-      "duracao": "Avaliação de Proficiência",
       "ano": "2026",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/Credential%20BIFPC.jpg?raw=true"
+      "status": "Concluído",
+      "arquivo": "Credential%20BIFPC.jpg"
     },
     {
+      "id": 6,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_certiprof",
+      "modalidade_id": "mod_proficiencia",
       "titulo": "Kanban Essentials Professional Certificate - (KEPC)",
-      "instituicao": "CertiProf",
-      "duracao": "Avaliação de Proficiência",
       "ano": "2021",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/KEPC.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "KEPC.png"
     },
     {
+      "id": 7,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_edit",
+      "modalidade_id": "mod_proficiencia",
       "titulo": "White Belt em Lean Six-Sigma",
-      "instituicao": "Edit",
-      "duracao": "Avaliação de Proficiência",
       "ano": "2020",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/WBLSS.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "WBLSS.png"
     },
     {
+      "id": 8,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_claro",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "White Belt em Lean Six-Sigma",
-      "instituicao": "Claro - CapacitaTI",
-      "duracao": "Até 40 horas",
       "ano": "2022",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/WBLSS-Claro.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "WBLSS-Claro.png"
     },
     {
+      "id": 9,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_claro",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Yellow Belt em Lean Six-Sigma",
-      "instituicao": "Claro - CapacitaTI",
-      "duracao": "Até 40 horas",
       "ano": "2022",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/YBLSS-Claro.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "YBLSS-Claro.png"
     },
     {
-      "titulo": "Analise de Negócios",
-      "instituicao": "Udemy",
-      "duracao": "Até 40 horas",
+      "id": 10,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_udemy",
+      "modalidade_id": "mod_curso_40h",
+      "titulo": "Análise de Negócios",
       "ano": "2019",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/ANR.jpg?raw=true"
+      "status": "Concluído",
+      "arquivo": "ANR.jpg"
     },
     {
+      "id": 11,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_edit",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Introdução ao Lean",
-      "instituicao": "Edit",
-      "duracao": "Até 40 horas",
       "ano": "2020",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/LEAN.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "LEAN.png"
     },
     {
+      "id": 12,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_douglas_franco",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "PMP-CAPM",
-      "instituicao": "Instituto Douglas Franco",
-      "duracao": "Até 40 horas",
       "ano": "2019",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/PMP-CAPM.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "PMP-CAPM.png"
     },
     {
+      "id": 13,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_gnof",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Mapeamento e Modelagem de Processos (BPMN)",
-      "instituicao": "Gnof",
-      "duracao": "Até 40 horas",
       "ano": "2013",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/BPMN.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "BPMN.png"
     },
     {
+      "id": 14,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_digitall",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Configuring and Administering Microsoft SharePoint 2013",
-      "instituicao": "Digitall do Brasil",
-      "duracao": "Até 40 horas",
       "ano": "2015",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/SHAREPOINT-2013.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "SHAREPOINT-2013.png"
     },
     {
+      "id": 15,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_hepta",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "10174 - Configuring and Administering Microsoft SharePoint 2010",
-      "instituicao": "Hepta",
-      "duracao": "Até 40 horas",
       "ano": "2013",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/SHAREPOINT-2010.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "SHAREPOINT-2010.png"
     },
     {
+      "id": 16,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_bradesco",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Gerenciamento de TI",
-      "instituicao": "Instituto Bradesco",
-      "duracao": "Até 40 horas",
       "ano": "2008",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/blue.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "blue.png"
     },
     {
+      "id": 17,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_bradesco",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Gestão de Projetos 01",
-      "instituicao": "Instituto Bradesco",
-      "duracao": "Até 40 horas",
       "ano": "2008",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/GP1.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "GP1.png"
     },
     {
+      "id": 18,
+      "categoria_id": "cat_certificacao",
+      "instituicao_id": "inst_diogo_mariano",
+      "modalidade_id": "mod_curso_40h",
       "titulo": "Linguagem HTML",
-      "instituicao": "Diogo Mariano",
-      "duracao": "Até 40 horas",
       "ano": "2019",
-      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/HTML.png?raw=true"
+      "status": "Concluído",
+      "arquivo": "HTML.png"
     }
-  ],
-  "rodape": {
-    "nome": "Glauco Kendi Ribeiro Itai",
-    "subtitulo": "Gerente de Projetos, Scrum Master e Product Owner",
-    "redesSociais": [
-      {
-        "plataforma": "LinkedIn",
-        "url": "https://www.linkedin.com/in/glaucokenditai/",
-        "icone": "fa-brands fa-linkedin"
-      },
-      {
-        "plataforma": "Instagram",
-        "url": "https://www.instagram.com/glaucokendi/?hl=pt-br",
-        "icone": "fa-brands fa-instagram"
-      },
-      {
-        "plataforma": "WhatsApp",
-        "url": "http://wa.me/+5543996429944",
-        "icone": "fa-brands fa-whatsapp"
-      }
-    ]
-  }
+  ]
 }
