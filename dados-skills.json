@@ -21,6 +21,7 @@
         { "nome": "PDCA (Melhoria Contínua)", "classe": "tag-agile" },
         { "nome": "Visão do Produto", "classe": "tag-agile" },
         { "nome": "RaodMap", "classe": "tag-agile" },
+        { "nome": "Product Discovery", "classe": "tag-agile" },
         { "nome": "Privacidade de dados (LGPD)", "classe": "tag-agile" }
       ]
     },
@@ -30,6 +31,7 @@
       "skills": [
         { "nome": "Jira & Jira Align", "classe": "tag-biz" },
         { "nome": "Redmine", "classe": "tag-biz" },
+        { "nome": "Service Now", "classe": "tag-biz" },
         { "nome": "Bizagi Modeler (Mapeamento BPMN)", "classe": "tag-biz" },
         { "nome": "Power BI (Dashboards e Relatórios)", "classe": "tag-biz" },
         { "nome": "Tableau", "classe": "tag-biz" },

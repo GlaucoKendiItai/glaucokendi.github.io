@@ -19,7 +19,7 @@
       "instituicao": "Instituto Central De Minas Ead",
       "tipo": "Pós-Graduação",
       "ano": "Em andamento",
-      "linkDownload": null
+      "linkDownload": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/POS.jpg"
     }
   ],
   "certificacoes": [
@@ -29,6 +29,13 @@
       "duracao": "Avaliação de Proficiência",
       "ano": "2020",
       "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/SFPC.png?raw=true"
+    },
+    {
+      "titulo": "Business Intelligence Foundation Professional Certification (BIFPC)",
+      "instituicao": "CertiProf",
+      "duracao": "Avaliação de Proficiência",
+      "ano": "2026",
+      "imagem": "https://github.com/GlaucoKendiItai/glaucokendi.github.io/blob/main/ativos/Credential%20BIFPC.jpg?raw=true"
     },
     {
       "titulo": "Kanban Essentials Professional Certificate - (KEPC)",
