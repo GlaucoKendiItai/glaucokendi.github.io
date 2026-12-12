@@ -7,30 +7,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
+    <!-- Script que consolida múltiplos JSONs para exibir o currículo completo -->
     <script src="cvscript.js" defer></script>
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Cabeçalho dinâmico (oculto automaticamente na impressão via @media print) -->
     <header>
         <div id="header-holder"></div>
     </header>
 
-    <!-- Barra de Ações Atualizada -->
-<div class="cv-actions-bar">
-    <a href="index.html" class="btn-toggle"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
-    
-    <!-- Link para download direto do PDF estático -->
-    <a href="curriculo_glauco_kendi_itai 09-26.pdf" target="_blank" rel="noopener noreferrer" class="hero-btn print-btn">
-    <i class="fa-solid fa-file-pdf"></i> Gera PDF
-</a>
-</div>
+    <!-- Barra de ações superior (botão voltar e abertura do arquivo PDF estático) -->
+    <div class="cv-actions-bar">
+        <a href="index.html" class="btn-toggle"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+        
+        <a href="curriculo_glauco_kendi_itai 09-26.pdf" target="_blank" rel="noopener noreferrer" class="hero-btn print-btn">
+            <i class="fa-solid fa-file-pdf"></i> Gera PDF
+        </a>
+    </div>
 
-    <!-- Conteúdo do Currículo -->
+    <!-- Estrutura principal do Currículo -->
     <main class="container cv-container">
         <article class="card cv-card">
             
-            <!-- Seção do Perfil -->
+            <!-- Cabeçalho do Currículo (Dados de contato e identificação) -->
             <header class="cv-header">
                 <h1 id="cv-nome"></h1>
                 <p class="cv-cargo" id="cv-cargo"></p>
@@ -44,7 +44,7 @@
 
             <hr class="cv-divider">
 
-            <!-- Seção Resumo Profissional -->
+            <!-- Resumo Profissional -->
             <section class="cv-section">
                 <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Resumo Profissional</h2>
                 <div class="bio-text" id="cv-sobre-mim"></div>
@@ -52,7 +52,7 @@
 
             <hr class="cv-divider">
 
-            <!-- Seção Histórico Profissional -->
+            <!-- Histórico Profissional com botões de expandir/recolher detalhes -->
             <section class="cv-section">
                 <h2 class="section-title"><i class="fa-solid fa-briefcase"></i> Histórico Profissional</h2>
                 <div class="timeline" id="cv-historico-container"></div>
@@ -60,7 +60,7 @@
 
             <hr class="cv-divider">
 
-            <!-- Seção Formação Acadêmica (2 colunas) -->
+            <!-- Formação Acadêmica em grid de 2 colunas -->
             <section class="cv-section">
                 <h2 class="section-title"><i class="fa-solid fa-graduation-cap"></i> Formação Acadêmica</h2>
                 <div class="academic-grid" id="cv-formacao-container"></div>
@@ -68,7 +68,7 @@
 
             <hr class="cv-divider">
 
-            <!-- Seção Cursos e Certificações (3 colunas) -->
+            <!-- Cursos e Certificações exibidos como tags/botões -->
             <section class="cv-section">
                 <h2 class="section-title"><i class="fa-solid fa-certificate"></i> Cursos e Certificações</h2>
                 <div class="courses-grid" id="cv-certificacoes-container"></div>
@@ -76,59 +76,49 @@
 
             <hr class="cv-divider">
 
-            <!-- Grid em Duas Colunas: Lado Esquerdo e Lado Direito -->
+            <!-- Seção final dividida em duas colunas -->
             <div class="cv-two-columns-grid">
-    
-                <!-- Coluna 1: Idiomas & Dados Complementares -->
+                <!-- Coluna 1: Idiomas e Dados Complementares -->
                 <div class="cv-column">
-                    <!-- Seção Idiomas -->
                     <section class="cv-section">
                         <h2 class="section-title"><i class="fa-solid fa-globe"></i> Idiomas</h2>
                         <div id="cv-idiomas-container" class="idiomas-wrapper"></div>
                     </section>
 
-                    <!-- Seção Dados Complementares -->
                     <section class="cv-section">
                         <h2 class="section-title"><i class="fa-solid fa-circle-info"></i> Dados Complementares</h2>
                         <div id="cv-dados-complementares-container" class="complementares-wrapper"></div>
                     </section>
                 </div>
 
-                <!-- Coluna 2: Cargos Desejados & Objetivos -->
+                <!-- Coluna 2: Cargos Desejados e Objetivos -->
                 <div class="cv-column">
-                    <!-- Seção Cargos Desejados -->
                     <section class="cv-section">
                         <h2 class="section-title"><i class="fa-solid fa-user-tie"></i> Cargos Desejados</h2>
                         <div id="cv-cargos-desejados-container" class="tags-container"></div>
                     </section>
 
-                    <!-- Seção Objetivos -->
                     <section class="cv-section">
                         <h2 class="section-title"><i class="fa-solid fa-bullseye"></i> Objetivos</h2>
                         <div id="cv-objetivos-container" class="objetivos-wrapper"></div>
                     </section>
                 </div>
-
             </div>
         </article>
     </main>
 
-    <!-- Footer Section -->
+    <!-- NOTA: Há uma tag <footer> duplicada aqui; idealmente deveria usar <div id="footer-holder"></div> -->
     <footer>
-        <footer>
-    <div class="footer-content">
-        <div class="footer-text">
-            <h3 id="footer-nome"></h3>
-            <p id="footer-titulo"></p>
+        <div class="footer-content">
+            <div class="footer-text">
+                <h3 id="footer-nome"></h3>
+                <p id="footer-titulo"></p>
+            </div>
+            <div class="social-links" id="footer-social-container"></div>
         </div>
-        
-        <div class="social-links" id="footer-social-container"></div>
-    </div>
-    
-    <div class="footer-bottom">
-        <small class="footer-version">Versão do App: <span id="footer-versao">v1.0.0</span></small>
-    </div>
-</footer>
+        <div class="footer-bottom">
+            <small class="footer-version">Versão do App: <span id="footer-versao">v1.0.0</span></small>
+        </div>
     </footer>
     <script src="script-contatos.js" defer></script>
 

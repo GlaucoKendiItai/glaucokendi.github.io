@@ -4,20 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projetos - Glauco Kendi Itai</title>
-    <!-- Google Fonts & Font Awesome -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS Externo -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Header Navigation -->
+    <!-- Cabeçalho dinâmico -->
     <header>
         <div id="header-holder"></div>
     </header>
 
-    <!-- Page Banner -->
+    <!-- Banner da página -->
     <section class="hero">
         <div class="hero-content">
             <h1>Projetos Destacados</h1>
@@ -25,52 +23,46 @@
         </div>
     </section>
 
-    <!-- Main Content Container -->
-    <!-- Main Content Container -->
     <main class="container">
-        
-        <!-- Bloco: Histórico de Atuação em Projetos -->
+        <!-- Seção 1: Filtro interativo de projetos por empresa/consultoria -->
         <div id="historico-projetos" class="card">
             <h2 class="section-title">
                 <i class="fa-solid fa-clock-rotate-left"></i> Histórico de Atuação em Projetos
             </h2>
 
-            <!-- CONTADOR DE PROJETOS INSERIDO AQUI -->
+            <!-- Badge com o total geral de projetos cadastrados -->
             <div id="projectsCounter" class="projects-count-badge"></div>
 
-            <!-- Seleção de Empresa -->
+            <!-- Botões de filtro por empresa gerados via JS -->
             <div class="company-selector-container">
                 <p class="selector-label"><strong>Selecione uma Empresa/Consultoria para visualizar os projetos:</strong></p>
                 <div id="companyButtons" class="company-buttons-grid"></div>
             </div>
 
-            <!-- Lista Enxuta de Projetos -->
+            <!-- Lista de projetos da empresa selecionada (inicialmente oculta) -->
             <div id="projectsListContainer" class="projects-list-wrapper" style="display: none;">
                 <h3 id="selectedCompanyTitle" class="selected-company-heading"></h3>
                 <ul id="projectsSimpleList" class="projects-simple-list"></ul>
             </div>
         </div>
 
-        <!-- NOVO SETOR: Tempo de Experiência por Cargo -->
+        <!-- Seção 2: Cards com cálculo automático de tempo acumulado por cargo (alimentado por experiencia.js) -->
         <div id="experiencia-por-cargo-container" class="card">
             <h2 class="section-title">
                 <i class="fa-solid fa-business-time"></i> Tempo de Experiência por Cargo
             </h2>
             <p class="selector-label">Soma acumulada do tempo de atuação em cada função exercida ao longo da carreira:</p>
-            <div id="cargoExperienceGrid" class="cargo-experience-grid">
-                <!-- Preenchido dinamicamente via script -->
-            </div>
+            <div id="cargoExperienceGrid" class="cargo-experience-grid"></div>
         </div>
-
     </main>
 
-    <!-- Modal Global para Detalhes do Projeto -->
+    <!-- Modal Global para exibição detalhada do projeto clicado -->
+    <!-- O clique no overlay fecha o modal; stopPropagation() impede que cliques dentro do card o fechem -->
     <div id="projectModalOverlay" class="modal-overlay" onclick="closeProjectModal()">
         <div class="modal-container" onclick="event.stopPropagation()">
             <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Fechar modal">&times;</button>
             
             <h3 id="modalProjectTitle" class="modal-project-title"></h3>
-            
             <div id="modalProjectMeta" class="project-meta-info"></div>
 
             <div class="modal-section-label">Cargo / Ocupação do Projeto</div>
@@ -87,16 +79,16 @@
         </div>
     </div>
 
-    <!-- Footer Section -->
+    <!-- Rodapé dinâmico -->
     <footer>
         <div id="footer-holder"></div>
     </footer>
     <script src="script-contatos.js" defer></script>
 
-    <!-- Script JS Externo de Projetos -->
+    <!-- Script de gerenciamento dos filtros e modal de projetos -->
     <script src="projetoscript.js"></script>
     
-    <!-- Script de Experiência Profissional (Tempo por Cargo) -->
+    <!-- Script de cálculo de tempo acumulado por função -->
     <script src="experiencia.js"></script>
 </body>
 </html>
