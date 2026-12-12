@@ -7,24 +7,30 @@ document.addEventListener('DOMContentLoaded', () => {
             return response.json();
         })
         .then(data => {
-            renderizarSkills(data.categorias);
-            renderizarRodape(data.rodape);
+            renderizarSkills(data.categorias, data.skills);
         })
         .catch(error => console.error('Erro no carregamento das skills:', error));
 });
 
-function renderizarSkills(categorias) {
+function renderizarSkills(categorias, skills) {
     const container = document.getElementById('skills-container');
-    if (!container || !categorias) return;
+    if (!container || !categorias || !skills) return;
 
     container.innerHTML = '';
 
     categorias.forEach(categoria => {
+        // Filtra as skills pertencentes a esta categoria (JOIN via categoria_id)
+        const skillsDaCategoria = skills.filter(skill => skill.categoria_id === categoria.id);
+
+        // Evita renderizar um card vazio caso uma categoria ainda não tenha skills
+        if (skillsDaCategoria.length === 0) return;
+
         const cardDiv = document.createElement('div');
         cardDiv.className = 'card';
+        cardDiv.dataset.categoriaId = categoria.id;
 
-        const tagsHTML = categoria.skills
-            .map(skill => `<span class="tag-pill ${skill.classe}">${skill.nome}</span>`)
+        const tagsHTML = skillsDaCategoria
+            .map(skill => `<span class="tag-pill ${categoria.classe_tag}" data-skill-id="${skill.id}">${skill.nome}</span>`)
             .join('');
 
         cardDiv.innerHTML = `
@@ -38,26 +44,4 @@ function renderizarSkills(categorias) {
 
         container.appendChild(cardDiv);
     });
-}
-
-function renderizarRodape(rodape) {
-    if (!rodape) return;
-
-    const footerNome = document.getElementById('footer-nome');
-    const footerTitulo = document.getElementById('footer-titulo');
-    const footerSocial = document.getElementById('footer-social-container');
-
-    if (footerNome) footerNome.textContent = rodape.nome;
-    if (footerTitulo) footerTitulo.textContent = rodape.subtitulo;
-
-    if (footerSocial && rodape.redesSociais) {
-        footerSocial.innerHTML = '';
-        rodape.redesSociais.forEach(rede => {
-            footerSocial.innerHTML += `
-                <a href="${rede.url}" target="_blank" class="social-btn">
-                    <i class="${rede.icone}"></i> ${rede.plataforma}
-                </a>
-            `;
-        });
-    }
 }
