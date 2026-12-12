@@ -8,12 +8,7 @@
       "Desenvolvedor",
       "Analista de Testes"
     ],
-    "skills": [
-      "JAVA",
-      "Engenharia de Requisitos e Negócio",
-      "Testes",
-      "UML"
-    ],
+    "skills_ids": [45, 70, 14, 96],
     "description": "Atuação no estudo e análise de novos requisitos, desenvolvimento e revisão de código (Java) e execução de testes de funcionalidade.",
     "deliveryPercentage": "+50%",
     "evaluation": "Encerramento da atuação antes da finalização completa do projeto."
@@ -26,16 +21,7 @@
       "Gerente de Projetos",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "PHP",
-      "Gestão de Escopo",
-      "Gestão de Riscos",
-      "Integração Hardware/Software",
-      "Mapeamento de Processos (BPMN)",
-      "Waterfall",
-      "Engenharia de Requisitos e Negócio",
-      "Cronograma"
-    ],
+    "skills_ids": [46, 61, 65, 91, 23, 6, 70, 64],
     "description": "Gestão de projetos de tecnologia fim a fim, liderando escopo, cronograma, riscos e recursos. Levantamento de requisitos para integração de hardware/software e plataforma web para agendamento de reuniões, controle de presença, atas e votações. Cerca de 5 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Desenvolvido em PHP, projeto entregue e validado pelo usuário."
@@ -49,13 +35,7 @@
       "Analista SharePoint 2010",
       "Analista de Sistemas"
     ],
-    "skills": [
-      "SharePoint 2010",
-      "Project Web Application (PWA)",
-      "Engenharia de Requisitos e Negócio",
-      "Gestão Portfólio de Projetos",
-      "Workflows"
-    ],
+    "skills_ids": [44, 27, 70, 66, 92],
     "description": "Análise, configuração e desenvolvimento do Project Web Application (PWA) na ferramenta SharePoint 2010 como repositório centralizado de projetos internos, alinhado aos fluxos da organização.",
     "deliveryPercentage": "100%",
     "evaluation": "Desenvolvido e configurado, projeto entregue e validado pelo usuário."
@@ -69,17 +49,7 @@
       "Analista de Sistemas",
       "Analista de Requisitos"
     ],
-    "skills": [
-      ".NET",
-      "SharePoint 2010",
-      "Engenharia de Requisitos e Negócio",
-      "Suporte a Auditorias",
-      "Gestão de Mudanças",
-      "Gestão de Riscos",
-      "Gestão de Pessoas",
-      "Waterfall",
-      "Cronograma"
-    ],
+    "skills_ids": [95, 44, 70, 62, 65, 63, 91, 64],
     "description": "Gerenciamento de projetos de tecnologia fim a fim. Desenvolvimento de aplicação em .NET integrada ao SharePoint para centralizar a gestão documental, fluxo de Registro de Ocorrências (RO) e suporte a auditorias.Cerca de 4 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Gestão do projeto com evolução e regularidade no ciclo de entregas com alta estabilidade."
@@ -91,18 +61,7 @@
     "roles": [
       "Gerente de Projetos"
     ],
-    "skills": [
-      "TOTVS",
-      "Mapeamento de Processos (BPMN)",
-      "UX/UI Modernização",
-      "Alçadas de Aprovação",
-      "Gestão de Pessoa",
-      "Gestão de Riscos",
-      "Gestão de Pessoas",
-      "Sistemas de RH",
-      "Waterfall",
-      "Cronograma"
-    ],
+    "skills_ids": [54, 23, 71, 63, 65, 93, 91, 64],
     "description": "Gerenciamento de projetos de tecnologia fim a fim. Reestruturação do fluxo de solicitação e aprovação de férias no sistema TOTVS, alçada de aprovações, venda parcial de férias e modernização do front-end. Cerca de 5 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Facilitação do desenvolvimento, projeto entregue e validado pelo usuário."
@@ -114,14 +73,7 @@
     "roles": [
       "Gerente de Projetos"
     ],
-    "skills": [
-      "TOTVS",
-      "Sistemas de RH",
-      "Engenharia de Requisitos e Negócio",
-      "Mapeamento de Processos (BPMN)",
-      "Waterfall",
-      "Cronograma"
-    ],
+    "skills_ids": [54, 93, 70, 23, 91, 64],
     "description": "Gerenciamento de projetos de tecnologia fim a fim na estruturação e implementação do módulo de cadastro de currículos, recrutamento e seleção integrado ao ecossistema TOTVS. Cerca de 5 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Módulo implementado com sucesso, otimizando os processos de seleção do órgão."
@@ -135,15 +87,7 @@
       "Analista de Negócios",
       "Product Owner (PO)"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Histórias de Usuário (HUs)",
-      "Backlog",
-      "Squads Globais / Multiculturais",
-      "Engenharia de Requisitos e Negócio",
-      "Sistemas de RH",
-      "Roadmap"
-    ],
+    "skills_ids": [1, 69, 59, 76, 70, 93, 17],
     "description": "Atuação como Product Owner (PO) na frente Brasil para a unificação do sistema global de RH da SONDA. Escrita de histórias de usuário (HUs), gestão de escopo, prazos e priorização do backlog em squads multiculturais e distribuídas.",
     "deliveryPercentage": "+70%",
     "evaluation": "Desligamento do projeto antes da conclusão por motivos de licença de saúde."
@@ -157,13 +101,7 @@
       "Analista de Negócios",
       "Product Owner (PO)"
     ],
-    "skills": [
-      "SharePoint 2013",
-      "Engenharia de Requisitos e Negócio",
-      "Workflows",
-      "FrameWork Ágil (SCRUM)",
-      "Roadmap"
-    ],
+    "skills_ids": [44, 70, 92, 1, 17],
     "description": "Atuação como Analista de Requisitos realizando ajustes, levantamentos e configurações na ferramenta SharePoint 2013.",
     "deliveryPercentage": "+50%",
     "evaluation": "Saída antes de finalizar o projeto."
@@ -177,14 +115,7 @@
       "Analista de Negócios",
       "Analista de Processos"
     ],
-    "skills": [
-      "Engenharia Reversa",
-      "Mapeamento de Processos (BPMN)",
-      "Sistemas Legados",
-      "Engenharia de Requisitos e Negócio",
-      "Melhoria Contínua (PDCA)",
-      "GIT"
-    ],
+    "skills_ids": [95, 23, 93, 70, 15, 35],
     "description": "Realizei o mapeamento de processos e a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Superei o desafio do código não estruturado para mapear o fluxo atual, identificar falhas críticas e propor melhorias estruturais na aplicação.",
     "deliveryPercentage": "100%",
     "evaluation": "Manutenção e evolução da documentação do sistema regularizadas com alto índice de satisfação dos usuários."
@@ -198,14 +129,7 @@
       "Analista de Negócios",
       "Analista de Dados"
     ],
-    "skills": [
-      "Engenharia Reversa",
-      "MER",
-      "Banco de dados",
-      "Engenharia de Requisitos e Negócio",
-      "Mapeamento de Processos (BPMN)",
-      "Melhoria Contínua (PDCA)"
-    ],
+    "skills_ids": [95, 94, 36, 70, 23, 15],
     "description": "Realizei a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Superei o desafio do código não estruturado para mapear o fluxo atual, identificar falhas nos dados e criação do Modelo Entidade-Relacionamento (MER).",
     "deliveryPercentage": "100%",
     "evaluation": "Manutenção e evolução da documentação do sistema regularizadas com alto índice de satisfação dos usuários."
@@ -219,14 +143,7 @@
       "Analista de Negócios",
       "Analista de Processos"
     ],
-    "skills": [
-      "CadÚnico - Sistemas",
-      "Engenharia Reversa",
-      "Melhoria Contínua (PDCA)",
-      "Engenharia de Requisitos e Negócio",
-      "Mapeamento de Processos (BPMN)",
-      "GIT"
-    ],
+    "skills_ids": [93, 95, 15, 70, 23, 35],
     "description": "Realizei o mapeamento de processos e a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Superei o desafio do código não estruturado para mapear o fluxo atual, identificar falhas críticas e propor melhorias para evolução da aplicação.",
     "deliveryPercentage": "80%",
     "evaluation": "Transferido para outro departamento."
@@ -240,15 +157,7 @@
       "Analista de Negócios",
       "Analista de Processos"
     ],
-    "skills": [
-      "Engenharia Reversa",
-      "Engenharia de Requisitos e Negócio",
-      "Workflows",
-      "Mapeamento de Processos (BPMN)",
-      "Melhoria Contínua (PDCA)",
-      "GIT",
-      "Moodle"
-    ],
+    "skills_ids": [95, 70, 92, 23, 15, 35, 57],
     "description": "Realizei o mapeamento de processos e a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Superei o desafio do código não estruturado para mapear o fluxo atual, identificar falhas críticas e propor melhorias para evolução da aplicação.",
     "deliveryPercentage": "100%",
     "evaluation": "Projeto entregue com sucesso."
@@ -262,13 +171,7 @@
       "Analista de Negócios",
       "Analista de Processos"
     ],
-    "skills": [
-      "Sistemas Integrados",
-      "Engenharia Reversa",
-      "Engenharia de Requisitos e Negócio",
-      "Mapeamento de Processos (BPMN)",
-      "GIT"
-    ],
+    "skills_ids": [93, 98, 70, 23, 35],
     "description": "Realizei o mapeamento de processos e a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Superei o desafio do código não estruturado para mapear o fluxo atual, identificar falhas críticas e propor melhorias para evolução da aplicação.",
     "deliveryPercentage": "80%",
     "evaluation": "Transferido para outro departamento."
@@ -282,14 +185,7 @@
       "Analista de Negócios",
       "Analista de Processos"
     ],
-    "skills": [
-      "PHP",
-      "Engenharia Reversa",
-      "Gestão de Prazos",
-      "Engenharia de Requisitos e Negócio",
-      "Mapeamento de Processos (BPMN)",
-      "GIT"
-    ],
+    "skills_ids": [46, 95, 64, 70, 23, 35],
     "description": "Realizei o mapeamento de processos e a documentação de requisitos e regras de negócio por meio da engenharia reversa de um sistema legado. Sistema produzido em PHP, todo o processo e documentação feita e entregue no prazo.",
     "deliveryPercentage": "100%",
     "evaluation": "Projeto entregue com sucesso."
@@ -302,15 +198,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT",
-      "Moodle"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35, 57],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog, realizando as cerimônias e fazendo o ciclo ágil rodar. Cerca de 4 profissionais alocados ao projeto.",
     "deliveryPercentage": "40%",
     "evaluation": "Projeto paralisado por determinação dos superiores."
@@ -323,16 +211,7 @@
       "Analista de Negócios",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "Histórias de Usuário (HUs)",
-      "Testes",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 69, 14, 35],
     "description": "Atuei como Analista de Negócios e Requisitos, bem como criando o manual para a aplicação, sistema desenvolvido em JAVA utlizado para coleta de dados e estudo das informação para melhorar as politicas publicas da União.",
     "deliveryPercentage": "40%",
     "evaluation": "Promovido a Team Leader do contrato."
@@ -345,14 +224,7 @@
       "Team Leader",
       "Preposto do Contrato"
     ],
-    "skills": [
-      "Gestão de Contrato",
-      "Liderança",
-      "Gestão de Pessoas",
-      "Recrutamento e Seleção",
-      "Gerencia",
-      "GIT"
-    ],
+    "skills_ids": [60, 75, 63, 74, 35],
     "description": "Atuei como Team Leader e gestor do contrato nos últimos meses do contrato para o Ministério do Desenvolvimento Social (MDS). Cerca de 80 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Fechamos o contrato sem maiores problemas."
@@ -366,15 +238,7 @@
       "Desenvolvedor",
       "Analista de Governança e Compliance"
     ],
-    "skills": [
-      "Gestão de Contrato",
-      "Liderança",
-      "Gestão de Pessoas",
-      "Recrutamento e Seleção",
-      "Gerencia",
-      "GIT",
-      "Cronograma"
-    ],
+    "skills_ids": [55, 60, 75, 63, 74, 35, 64],
     "description": "Tem por objetivo garantir a integração sustentável entre os diversos atores e artefatos do macroprocesso de desenvolvimento de soluções e serviços digitais. Além disso, o propósito deste modelo é possibilitar a aplicação de conceitos e diretrizes de melhoria contínua, ou seja, fomentar a avaliação constante da qualidade de produtos e processos internos de modo a identificar gargalos, reduzir desperdícios e expandir a eficiência dos resultados.Cerca de 5 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Entrega realizada e mantida conforme acordado."
@@ -387,14 +251,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog, realizando as cerimônias e fazendo o ciclo ágil rodar. Foi uma ferramenta informatizada do governo federal brasileiro usada para gerenciar o repasse de recursos de emendas parlamentares na área da assistência social. Cerca de 7 profissionais alocados ao projeto.",
     "deliveryPercentage": "60%",
     "evaluation": "Saí do projeto, fui transferido para outro contrato."
@@ -407,14 +264,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog, realizando as cerimônias e fazendo o ciclo ágil rodar. Serviço destinado à devolução voluntária de valores recebidos a título de Auxílio Emergencial. Cerca de 7 profissionais alocados ao projeto.",
     "deliveryPercentage": "60%",
     "evaluation": "Saí do projeto, fui transferido para outro contrato."
@@ -427,14 +277,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog. Ferramenta digital criada para registrar e acompanhar a execução e a comprovação de gastos de recursos federais transferidos fundo a fundo pelo FNAS. Cerca de 5 profissionais alocados ao projeto.",
     "deliveryPercentage": "60%",
     "evaluation": "Saí do projeto, fui transferido para outro contrato."
@@ -448,14 +291,7 @@
       "Desenvolvedor",
       "Analista de Governança e Compliance"
     ],
-    "skills": [
-      "Gestão de Contrato",
-      "Liderança",
-      "Gestão de Pessoas",
-      "Recrutamento e Seleção",
-      "Gerencia",
-      "GIT"
-    ],
+    "skills_ids": [55, 60, 75, 63, 103, 74, 35],
     "description": "Tem por objetivo garantir a integração sustentável entre os diversos atores e artefatos do macroprocesso de desenvolvimento de soluções e serviços digitais. O ECOPROD foi projetado para ser orientado à entrega de produtos digitais no serviço público. Cerca de 7 profissionais alocados ao projeto.",
     "deliveryPercentage": "100%",
     "evaluation": "Entrega realizada e mantida conforme acordado."
@@ -468,14 +304,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog. Sistema desenvolvido para os pescadores artesanais e industriais de todo o país, oferecendo uma maneira eficiente e confiável de solicitar e obter a Licença de Pescador e Pescadora Profissional. Todos os pescadores e pescadoras profissionais no Brasil poderão realizar o cadastramento ou recadastramento diretamente pelo PesqBrasil RGP Pescador e Pescadora Profissional de forma GRATUITA. Cerca de 9 profissionais alocados ao projeto.",
     "deliveryPercentage": "90%",
     "evaluation": "Entrega realizada do MVP do projeto juntamente com melhorias e ajustes na base de dados, completamente funcional."
@@ -488,14 +317,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Visão do Produto",
-      "Roadmap",
-      "Backlog",
-      "GIT"
-    ],
+    "skills_ids": [1, 34, 16, 17, 59, 35],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog. O primeiro módulo a entrar em ação é o Mapa de Bordo digital, que detalha a produção das embarcações pesqueiras que surge como um farol de esperança para fortalecer o monitoramento pesqueiro no país. A evolução para sua forma digital trará celeridade na entrega e obtenção dos dados provenientes da pesca, propiciando decisões mais precisas e políticas públicas mais assertivas.Cerca de 6 profissionais alocados ao projeto.",
     "deliveryPercentage": "90%",
     "evaluation": "Entrega realizada do MVP do projeto juntamente com melhorias e ajustes na base de dados, completamente funcional."
@@ -508,16 +330,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Histórias de Usuário (HUs)",
-      "Roadmap",
-      "Backlog",
-      "GIT",
-      "Engenharia de Requisitos e Negócio",
-      "Cronograma"
-    ],
+    "skills_ids": [1, 34, 69, 17, 59, 35, 70, 64],
     "description": "Atuei como Scrum Master do projeto, realizando o KICK-OFF, criação da Visão do projeto, Roadmap, e backlog. O primeiro módulo a entrar em ação é o Mapa de Bordo digital, que detalha a produção das embarcações pesqueiras que surge como um farol de esperança para fortalecer o monitoramento pesqueiro no país. A evolução para sua forma digital trará celeridade na entrega e obtenção dos dados provenientes da pesca, propiciando decisões mais precisas e políticas públicas mais assertivas.Cerca de 9 profissionais alocados ao projeto.",
     "deliveryPercentage": "90%",
     "evaluation": "Entrega realizada do MVP do projeto, atuanado nos incrementos, melhorias e ajustes, completamente funcional."
@@ -530,19 +343,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Histórias de Usuário (HUs)",
-      "Roadmap",
-      "Backlog",
-      "GIT",
-      "Engenharia de Requisitos e Negócio",
-      "Cronograma",
-      "ETL",
-      "Liderança Ágil Multi-projeto",
-      "Governança e Operações"
-    ],
+    "skills_ids": [1, 34, 69, 17, 59, 35, 70, 64, 43, 77, 94],
     "description": "Atuação simultânea como Scrum Master em 5 a 7 projetos, entre 10 a 15 profissionais alocados focados no desenvolvimento de pipelines de ETL e integração de dados com Databricks e Pentaho. Atuei na remoção de impedimentos, estruturação e refinamento de backlogs, suporte contínuo aos times de desenvolvimento, além de acompanhar a elaboração de documentações, testes e homologação das entregas.",
     "deliveryPercentage": "90%",
     "evaluation": "N/A"
@@ -554,18 +355,7 @@
     "roles": [
       "Scrum Master"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Service Now",
-      "Gestão de Fábrica de Software",
-      "Gestão de Backlog",
-      "Service Now",
-      "Comunicação",
-      "IA (Inteligência artificial)",
-      "Liderança Ágil Multi-projeto",
-      "Suítes de Produtividade (MS Office)",
-      "Governança e Operações"
-    ],
+    "skills_ids": [1, 22, 32, 59, 79, 41, 77, 50, 7],
     "description": "SIIGA.",
     "deliveryPercentage": "N/A",
     "evaluation": "Implementando o MVP"
@@ -577,18 +367,7 @@
     "roles": [
       "Scrum Master"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Service Now",
-      "Gestão de Fábrica de Software",
-      "Gestão de Backlog",
-      "Service Now",
-      "Comunicação",
-      "IA (Inteligência artificial)",
-      "Liderança Ágil Multi-projeto",
-      "Suítes de Produtividade (MS Office)",
-      "Governança e Operações"
-    ],
+    "skills_ids": [1, 22, 32, 59, 79, 41, 77, 50, 7],
     "description": "SIIGA Gestão de Canais",
     "deliveryPercentage": "N/A",
     "evaluation": "Implementando o MVP"
@@ -601,19 +380,7 @@
       "Scrum Master",
       "Analista de Requisitos"
     ],
-    "skills": [
-      "FrameWork Ágil (SCRUM)",
-      "Kick-off",
-      "Histórias de Usuário (HUs)",
-      "Roadmap",
-      "Backlog",
-      "GIT",
-      "Engenharia de Requisitos e Negócio",
-      "Cronograma",
-      "ETL",
-      "Liderança Ágil Multi-projeto",
-      "Governança e Operações"
-    ],
+    "skills_ids": [1, 34, 69, 17, 59, 35, 70, 64, 43, 77, 7],
     "description": "Atuação simultânea como Scrum Master na remoção de impedimentos, estruturação e refinamento de backlogs, suporte contínuo aos times de desenvolvimento, além de acompanhar a elaboração de documentações, testes e homologação das entregas. Cerca de 9 profissionais alocados ao projeto",
     "deliveryPercentage": "70%",
     "evaluation": "Entrega realizadas."
