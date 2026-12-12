@@ -11,13 +11,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Carrega simultaneamente os 3 arquivos JSON necessários para montar o currículo completo
+    // Carrega simultaneamente os arquivos JSON necessários para montar o currículo completo
     Promise.all([
         fetch('dadosindex.json').then(res => res.json()),
         fetch('dados-historico.json').then(res => res.json()),
-        fetch('dados-certificacoes.json').then(res => res.json())
+        fetch('dados-certificacoes.json').then(res => res.json()),
+        fetch('dados-skills.json').then(res => res.ok ? res.json() : null).catch(() => null)
     ])
-    .then(([dadosIndex, dadosExperiencias, dadosCertificacoes]) => {
+    .then(([dadosIndex, dadosExperiencias, dadosCertificacoes, dadosSkills]) => {
         
         // 1. Preenchimento dos dados pessoais e de contato no cabeçalho do CV
         const perfil = dadosIndex.perfil;
@@ -42,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // 2. Preenchimento da Linha do Tempo do Histórico Profissional
+        const mapaSkills = construirMapaSkills(dadosSkills);
         const historicoContainer = document.getElementById('cv-historico-container');
         if (historicoContainer && dadosExperiencias.experiencias) {
             historicoContainer.innerHTML = '';
@@ -50,15 +52,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 const item = document.createElement('div');
                 item.className = 'timeline-item';
 
+                const cargoTexto = Array.isArray(exp.cargo) ? exp.cargo.join(' · ') : exp.cargo;
+
                 // Converte o array de descrições em parágrafos HTML
                 const descricoesHTML = exp.descricoes
                     .map(desc => `<p class="job-description">${desc}</p>`)
                     .join('');
 
-                // Gera as pílulas (tags) de competências com suas respectivas classes de cor
-                const tagsHTML = exp.tags
-                    ? exp.tags.map(t => `<span class="tag-pill ${t.classe || ''}">${t.nome}</span>`).join(' ')
-                    : '';
+                // Suporta tanto o formato novo (skills_ids) quanto o antigo (tags)
+                let tagsHTML = '';
+                if (Array.isArray(exp.skills_ids) && mapaSkills.size > 0) {
+                    tagsHTML = exp.skills_ids
+                        .map(id => mapaSkills.get(id))
+                        .filter(Boolean)
+                        .map(s => `<span class="tag-pill ${s.classe}">${s.nome}</span>`)
+                        .join(' ');
+                } else if (Array.isArray(exp.tags)) {
+                    tagsHTML = exp.tags
+                        .map(t => `<span class="tag-pill ${t.classe || ''}">${t.nome}</span>`)
+                        .join(' ');
+                }
 
                 // ID único para controlar o acordeão (expandir/recolher) de cada experiência
                 const detailsContainerId = `details-wrapper-${index}`;
@@ -67,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="timeline-dot"></div>
                     <div class="timeline-content">
                         <div class="timeline-header">
-                            <span class="job-title">${exp.cargo}</span>
+                            <span class="job-title">${cargoTexto}</span>
                             <span class="job-period">${exp.periodo}</span>
                         </div>
                         <div class="company-name">
@@ -102,19 +115,25 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 3. Preenchimento dos cards de Formação Acadêmica
+        // Normaliza as qualificações (JOIN entre qualificacoes, instituicoes e modalidades)
+        const registrosQualificacoes = normalizarQualificacoes(dadosCertificacoes);
+
+        // 3. Preenchimento dos cards de Formação Acadêmica (categoria_id === 'cat_academica')
         const formacaoContainer = document.getElementById('cv-formacao-container');
-        if (formacaoContainer && dadosCertificacoes.formacaoAcademica) {
+        const listaFormacao = registrosQualificacoes.filter(q => q.categoria_id === 'cat_academica');
+
+        if (formacaoContainer && listaFormacao.length > 0) {
             formacaoContainer.innerHTML = '';
 
-            dadosCertificacoes.formacaoAcademica.forEach(item => {
+            listaFormacao.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'academic-card';
+                card.dataset.qualificacaoId = item.id;
 
                 card.innerHTML = `
                     <div class="card-header-info">
                         <span class="item-year">${item.ano}</span>
-                        <span class="item-type">${item.tipo}</span>
+                        <span class="item-type">${item.modalidade}</span>
                     </div>
                     <h3 class="item-title">${item.titulo}</h3>
                     <p class="item-institution">
@@ -125,15 +144,19 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 4. Preenchimento das badges de Cursos e Certificações
+        // 4. Preenchimento das badges de Cursos e Certificações (categoria_id === 'cat_certificacao')
         const certificacoesContainer = document.getElementById('cv-certificacoes-container');
-        if (certificacoesContainer && dadosCertificacoes.certificacoes) {
+        const listaCertificacoes = registrosQualificacoes.filter(q => q.categoria_id === 'cat_certificacao');
+
+        if (certificacoesContainer && listaCertificacoes.length > 0) {
             certificacoesContainer.innerHTML = '';
 
-            dadosCertificacoes.certificacoes.forEach(item => {
+            listaCertificacoes.forEach(item => {
                 const btn = document.createElement('button');
                 btn.className = 'tag-pill btn-course-tag';
                 btn.type = 'button';
+                btn.dataset.qualificacaoId = item.id;
+                btn.title = `${item.instituicao} (${item.ano}) - ${item.modalidade}`;
                 btn.textContent = item.titulo;
 
                 certificacoesContainer.appendChild(btn);
@@ -192,34 +215,79 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // 9. Preenchimento do Rodapé (com fallback entre os JSONs carregados)
-        const rodape = dadosCertificacoes.rodape || dadosExperiencias.rodape || {};
+        // 9. Preenchimento do Rodapé (fallback caso script-contatos.js não preencha)
+        const rodape = dadosExperiencias.rodape || {};
         const footerNomeElem = document.getElementById('footer-nome');
         const footerTituloElem = document.getElementById('footer-titulo');
 
         if (footerNomeElem) footerNomeElem.textContent = rodape.nome || perfil.nome;
         if (footerTituloElem) footerTituloElem.textContent = rodape.subtitulo || perfil.titulo;
 
-        // NOTA: No HTML o ID é 'footer-social-container', aqui está 'social-container'
-        const socialContainer = document.getElementById('social-container');
+        const socialContainer = document.getElementById('footer-social-container') || document.getElementById('social-container');
         if (socialContainer) {
-            socialContainer.innerHTML = '';
             const redes = rodape.redesSociais || dadosIndex.redesSociais;
-            redes.forEach(rede => {
-                socialContainer.innerHTML += `
-                    <a href="${rede.url}" target="_blank" class="social-btn">
-                        <i class="${rede.icone}"></i> ${rede.plataforma}
-                    </a>`;
-            });
+            if (Array.isArray(redes)) {
+                socialContainer.innerHTML = '';
+                redes.forEach(rede => {
+                    socialContainer.innerHTML += `
+                        <a href="${rede.url}" target="_blank" rel="noopener noreferrer" class="social-btn">
+                            <i class="${rede.icone}"></i> ${rede.plataforma}
+                        </a>`;
+                });
+            }
         }
     })
     .catch(error => console.error('Erro ao carregar os dados do currículo:', error));
 });
 
 /**
+ * Faz o JOIN entre qualificacoes, instituicoes e modalidades do arquivo dados-certificacoes_3.json
+ */
+function normalizarQualificacoes(data) {
+    if (!data || !Array.isArray(data.qualificacoes)) return [];
+
+    const baseUrl = data.config?.base_url_ativos || '';
+    const sufixoUrl = data.config?.sufixo_url || '';
+
+    const mapaInstituicoes = new Map(
+        (data.instituicoes || []).map(inst => [inst.id, inst.nome])
+    );
+
+    const mapaModalidades = new Map(
+        (data.modalidades || []).map(mod => [mod.id, mod.descricao])
+    );
+
+    return data.qualificacoes.map(item => ({
+        ...item,
+        instituicao: mapaInstituicoes.get(item.instituicao_id) || 'Instituição não informada',
+        modalidade: mapaModalidades.get(item.modalidade_id) || 'Modalidade não informada',
+        urlArquivo: item.arquivo ? `${baseUrl}${item.arquivo}${sufixoUrl}` : ''
+    }));
+}
+
+/**
+ * Cria um dicionário (Map) associando cada skill.id ao seu nome e classe_tag
+ */
+function construirMapaSkills(skillsData) {
+    const mapaSkills = new Map();
+    if (!skillsData || !Array.isArray(skillsData.skills)) return mapaSkills;
+
+    const mapaCategorias = new Map(
+        (skillsData.categorias || []).map(cat => [cat.id, cat.classe_tag || 'tag'])
+    );
+
+    skillsData.skills.forEach(skill => {
+        mapaSkills.set(skill.id, {
+            nome: skill.nome,
+            classe: mapaCategorias.get(skill.categoria_id) || 'tag'
+        });
+    });
+
+    return mapaSkills;
+}
+
+/**
  * Alterna a visibilidade (expandir/recolher) dos detalhes de uma experiência profissional.
- * @param {string} containerId - ID do elemento wrapper que contém as descrições.
- * @param {HTMLElement} button - Referência ao botão clicado para atualizar texto e ícone.
  */
 function toggleDetalhes(containerId, button) {
     const wrapper = document.getElementById(containerId);

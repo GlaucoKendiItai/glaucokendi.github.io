@@ -108,18 +108,8 @@
     </main>
 
     <!-- NOTA: Há uma tag <footer> duplicada aqui; idealmente deveria usar <div id="footer-holder"></div> -->
-    <footer>
-        <div class="footer-content">
-            <div class="footer-text">
-                <h3 id="footer-nome"></h3>
-                <p id="footer-titulo"></p>
-            </div>
-            <div class="social-links" id="footer-social-container"></div>
-        </div>
-        <div class="footer-bottom">
-            <small class="footer-version">Versão do App: <span id="footer-versao">v1.0.0</span></small>
-        </div>
-    </footer>
+    <!-- Componente parcial de rodapé carregado via fetch('footer.html') -->
+    <div id="footer-holder"></div>
     <script src="script-contatos.js" defer></script>
 
 </body>
