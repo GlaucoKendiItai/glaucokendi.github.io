@@ -57,14 +57,14 @@
       "status": "Concluído",
       "arquivo": "UNIEURO.png"
     },
-    {
+     {
       "id": 3,
       "categoria_id": "cat_academica",
       "instituicao_id": "inst_central_minas",
       "modalidade_id": "mod_pos",
       "titulo": "GERENCIAMENTO ÁGIL DE PROJETOS",
-      "ano": "Em andamento",
-      "status": "Em andamento",
+      "ano": "2026",
+      "status": "Concluído",
       "arquivo": "POS.jpg"
     },
     {
