@@ -1,14 +1,25 @@
-// Variável global para armazenar os projetos carregados via JSON
+// Variáveis globais para armazenar os projetos e o dicionário de skills carregados via JSON
 let projectsData = {};
+let skillsMap = new Map();
 
-// Função assíncrona para carregar o arquivo JSON de projetos
+// Função assíncrona para carregar projetos e catálogo de skills simultaneamente
 async function loadProjectsData() {
     try {
-        const response = await fetch('projetos.json');
-        if (!response.ok) {
-            throw new Error(`Erro ao carregar o arquivo JSON: ${response.statusText}`);
+        const [projResponse, skillsResponse] = await Promise.all([
+            fetch('projetos.json'),
+            fetch('dados-skills.json')
+        ]);
+
+        if (!projResponse.ok) {
+            throw new Error(`Erro ao carregar projetos.json: ${projResponse.statusText}`);
         }
-        projectsData = await response.json();
+        if (!skillsResponse.ok) {
+            throw new Error(`Erro ao carregar dados-skills: ${skillsResponse.statusText}`);
+        }
+
+        projectsData = await projResponse.json();
+        const skillsData = await skillsResponse.json();
+        skillsMap = buildSkillsMap(skillsData);
         
         // Inicializa os elementos da interface após carregar os dados com sucesso
         updateProjectsCounter();
@@ -16,6 +27,28 @@ async function loadProjectsData() {
     } catch (error) {
         console.error("Não foi possível carregar os dados dos projetos:", error);
     }
+}
+
+// Constrói um Map (id -> { id, nome, classe }) a partir do JSON de skills
+function buildSkillsMap(skillsData) {
+    const categoriasMap = new Map();
+    if (Array.isArray(skillsData.categorias)) {
+        skillsData.categorias.forEach(cat => {
+            categoriasMap.set(cat.id, cat.classe_tag || 'tag');
+        });
+    }
+
+    const map = new Map();
+    if (Array.isArray(skillsData.skills)) {
+        skillsData.skills.forEach(skill => {
+            map.set(skill.id, {
+                id: skill.id,
+                nome: skill.nome,
+                classe: categoriasMap.get(skill.categoria_id) || 'tag'
+            });
+        });
+    }
+    return map;
 }
 
 // Retorna o total de projetos cadastrados
@@ -61,7 +94,7 @@ function renderCompanyButtons() {
     });
 }
 
-// Mapeamento do tempo de atuação em cada empresa (extraído do histórico profissional)
+// Mapeamento do tempo de atuação em cada empresa
 const tempoEmpresas = {
     "UnB": "3 anos e 4 meses",
     "CTIS": "5 anos e 8 meses",
@@ -71,12 +104,10 @@ const tempoEmpresas = {
     "GLOBAL HITSS": "4 anos e 2 meses",
     "QINTESS": "1 ano",
     "FioTEC": "1 ano",
-    "Certsys":"3 mês"
+    "Certsys": "3 meses"
 };
 
-// Função atualizada para exibir a empresa e o tempo de atuação correspondente
 function selectCompany(companyName, activeBtn) {
-    // Destaca o botão ativo
     document.querySelectorAll('.company-btn').forEach(btn => btn.classList.remove('active'));
     if (activeBtn) activeBtn.classList.add('active');
 
@@ -84,10 +115,8 @@ function selectCompany(companyName, activeBtn) {
     const titleElement = document.getElementById('selectedCompanyTitle');
     const listElement = document.getElementById('projectsSimpleList');
 
-    // Busca o tempo de atuação formatado para a empresa selecionada
     const tempoDePermanencia = tempoEmpresas[companyName] ? ` (Tempo de atuação: ${tempoEmpresas[companyName]})` : '';
 
-    // Injeta o título com o tempo de atuação destacado de forma sutil
     titleElement.innerHTML = `Projetos vinculados: <strong>${companyName}</strong> <span style="font-size: 0.85rem; color: var(--text-light); font-weight: normal;">${tempoDePermanencia}</span>`;
     
     listElement.innerHTML = '';
@@ -139,31 +168,31 @@ function openProjectModal(projectId) {
         rolesContainer.appendChild(tag);
     });
 
-    let skillsContainer = document.getElementById('modalProjectSkills');
-    if (!skillsContainer) {
-        const skillsLabel = document.createElement('div');
-        skillsLabel.className = 'modal-section-label';
-        skillsLabel.innerText = 'Skills Aplicadas';
+    // Renderização das Skills Aplicadas buscando pelo ID em dados-skills
+    const skillsContainer = document.getElementById('modalProjectSkills');
+    if (skillsContainer) {
+        skillsContainer.innerHTML = '';
 
-        skillsContainer = document.createElement('div');
-        skillsContainer.id = 'modalProjectSkills';
-        skillsContainer.className = 'project-skills';
-
-        const descLabel = document.querySelector('#projectModalOverlay .modal-section-label:nth-of-type(2)');
-        if (descLabel) {
-            descLabel.parentNode.insertBefore(skillsLabel, descLabel);
-            descLabel.parentNode.insertBefore(skillsContainer, descLabel);
+        if (Array.isArray(data.skills_ids) && data.skills_ids.length > 0) {
+            data.skills_ids.forEach(skillId => {
+                const skillObj = skillsMap.get(skillId);
+                if (skillObj) {
+                    const tag = document.createElement('span');
+                    tag.className = `tag-pill ${skillObj.classe}`;
+                    tag.dataset.skillId = skillObj.id;
+                    tag.innerText = skillObj.nome;
+                    skillsContainer.appendChild(tag);
+                }
+            });
+        } else if (Array.isArray(data.skills) && data.skills.length > 0) {
+            // Fallback caso algum projeto ainda utilize o array antigo de strings
+            data.skills.forEach(skillName => {
+                const tag = document.createElement('span');
+                tag.className = 'skill-tag';
+                tag.innerText = skillName;
+                skillsContainer.appendChild(tag);
+            });
         }
-    }
-
-    skillsContainer.innerHTML = '';
-    if (data.skills && data.skills.length > 0) {
-        data.skills.forEach(skill => {
-            const tag = document.createElement('span');
-            tag.className = 'skill-tag';
-            tag.innerText = skill;
-            skillsContainer.appendChild(tag);
-        });
     }
 
     document.getElementById('modalProjectDescription').innerText = data.description;
@@ -192,7 +221,7 @@ function closeProjectModal() {
     document.getElementById('projectModalOverlay').classList.remove('active');
 }
 
-// Inicia o carregamento do JSON assim que o DOM estiver pronto
+// Inicia o carregamento dos JSONs assim que o DOM estiver pronto
 document.addEventListener('DOMContentLoaded', () => {
     loadProjectsData();
 });

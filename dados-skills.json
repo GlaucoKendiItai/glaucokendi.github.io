@@ -67,6 +67,7 @@
     { "id": 32, "categoria_id": "cat_biz", "nome": "Gestão de Fábrica de Software" },
     { "id": 33, "categoria_id": "cat_biz", "nome": "Termo de Abertura do Projeto (TAP)" },
     { "id": 34, "categoria_id": "cat_biz", "nome": "Kickoff de Projeto" },
+    { "id": 92, "categoria_id": "cat_biz", "nome": "Workflows & Automação de Fluxos" },
 
     { "id": 35, "categoria_id": "cat_pm", "nome": "GIT (Controle de Versão)" },
     { "id": 36, "categoria_id": "cat_pm", "nome": "SQL (Consultas e Análise de Dados)" },
@@ -92,6 +93,10 @@
     { "id": 56, "categoria_id": "cat_pm", "nome": "Suporte Técnico (Hardware, Software & redes)" },
     { "id": 57, "categoria_id": "cat_pm", "nome": "Moodle" },
     { "id": 58, "categoria_id": "cat_pm", "nome": "Joomla" },
+    { "id": 91, "categoria_id": "cat_pm", "nome": "Integração Hardware & Software" },
+    { "id": 93, "categoria_id": "cat_pm", "nome": "Sistemas Legados & Integrados" },
+    {"id": 94, "categoria_id": "cat_pm", "nome": "Modelagem de Dados (MER / Banco de Dados)" },
+    { "id": 95, "categoria_id": "cat_pm", "nome": "Engenharia Reversa" },
 
     { "id": 59, "categoria_id": "cat_tech", "nome": "Gestão de Backlog" },
     { "id": 60, "categoria_id": "cat_tech", "nome": "Gestão de Contrato" },
@@ -125,7 +130,7 @@
     { "id": 87, "categoria_id": "cat_soft", "nome": "Atendimento ao Usuário" },
     { "id": 88, "categoria_id": "cat_soft", "nome": "Comunicativo" },
     { "id": 89, "categoria_id": "cat_soft", "nome": "Atendimento ao Cliente" },
-    { "id": 89, "categoria_id": "cat_soft", "nome": "Atendimento ao Cliente" },
     { "id": 90, "categoria_id": "cat_soft", "nome": "Atividades Administrativas" }
+    
   ]
 }
