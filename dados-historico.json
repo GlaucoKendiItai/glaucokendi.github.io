@@ -22,22 +22,7 @@
         "◼ Análise de Requisitos & Apoio ao PO:",
         "Elicitação e escrita de Histórias de Usuário (HU), especificação de regras de negócio e documentação funcional. Suporte estratégico ao Product Owner na gestão, refinamento e priorização contínua do Backlog."
       ],
-      "tags": [
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "Agile Coaching & Transformação Ágil", "classe": "tag-agile" },
-        { "nome": "Gestão de Backlog", "classe": "tag-tech" },
-        { "nome": "Gestão de Escopo", "classe": "tag-tech" },
-        { "nome": "Gestão Portfólio de Projetos", "classe": "tag-tech" },
-        { "nome": "Histórias de Usuário (HU)", "classe": "tag-tech" },
-        { "nome": "Liderança", "classe": "tag-soft" },
-        { "nome": "Liderança de Equipes Multidisciplinares", "classe": "tag-soft" },
-        { "nome": "Liderança Ágil Multi-projetos", "classe": "tag-soft" },
-        { "nome": "Adaptabilidade", "classe": "tag-soft" },
-        { "nome": "Facilitação", "classe": "tag-soft" },
-        { "nome": "Gestão de Mudanças Organizacionais", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" },
-        { "nome": "Ética", "classe": "tag-soft" }
-      ]
+      "skills_ids": [1, 7, 59, 61, 66, 69, 75, 76, 77, 81, 82, 83, 80, 85]
     },
     {
       "cargo": [
@@ -68,35 +53,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Validação de Hipóteses: Aplicação de prototipagem, MVPs e testes A/B para validação técnica e de uso antes do rollout final. Centricidade no Usuário: Mapeamento das dores dos operadores de segurança pública e engajamento dos champions (usuários-chave) para viabilizar a adoção das soluções. Estratégia de Lançamento: Definição da proposta de valor dos novos módulos e planejamento de comunicação/distribuição para maximizar a utilização do sistema em operações em tempo real."
       ],
-      "tags": [
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "Agile Coaching & Transformação Ágil", "classe": "tag-agile" },
-        { "nome": "DoD (Definition of Done)", "classe": "tag-agile" },
-        { "nome": "privacidade de dados (LGPD)", "classe": "tag-agile" },
-        { "nome": "Redmine", "classe": "tag-biz" },
-        { "nome": "Termo de Abertura do Projeto (TAP)", "classe": "tag-biz" },
-        { "nome": "kickoff de Projeto", "classe": "tag-biz" },
-        { "nome": "ETL & Integração de APIs", "classe": "tag-pm" },
-        { "nome": "IA (Inteligência artificial)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "Big Data & Data Lake (Visão e Requisitos de Negócio)", "classe": "tag-pm" },
-        { "nome": "Gestão de Backlog", "classe": "tag-tech" },
-        { "nome": "Gestão de Escopo", "classe": "tag-tech" },
-        { "nome": "Gestão de Mudanças", "classe": "tag-tech" },
-        { "nome": "Gestão de Pessoas", "classe": "tag-tech" },
-        { "nome": "Gestão de Prazos", "classe": "tag-tech" },
-        { "nome": "Gestão de Riscos", "classe": "tag-tech" },
-        { "nome": "Gestão Portfólio de Projetos", "classe": "tag-tech" },
-        { "nome": "Histórias de Usuário (HU)", "classe": "tag-tech" },
-        { "nome": "Liderança", "classe": "tag-soft" },
-        { "nome": "Liderança de Equipes Multidisciplinares", "classe": "tag-soft" },
-        { "nome": "Liderança Ágil Multi-projetos", "classe": "tag-soft" },
-        { "nome": "Adaptabilidade", "classe": "tag-soft" },
-        { "nome": "Facilitação", "classe": "tag-soft" },
-        { "nome": "Gestão de Mudanças Organizacionais", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" },
-        { "nome": "Ética", "classe": "tag-soft" }
-      ]
+      "skills_ids": [1, 7, 10, 19, 21, 33, 34, 43, 41, 50, 42, 59, 61, 62, 63, 64, 65, 66, 69, 75, 76, 77, 81, 82, 83, 80, 85]
     },
     {
       "cargo": [
@@ -137,29 +94,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Validação de hipóteses por meio de prototipagem, MVPs e testes A/B. Mapeamento de dores do público-alvo, definição da proposta de valor e engajamento dos usuários promotores (champions). Planejamento e comunicação estratégica de lançamentos para garantir alta adesão e engajamento dos usuários. Incentivo a uma cultura de experimentação, aprendizado contínuo e trocas de feedback construtivas"
       ],
-      "tags": [
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "SAFe (Scaled Agile Framework)", "classe": "tag-agile" },
-        { "nome": "Agile Coaching & Transformação Ágil", "classe": "tag-agile" },
-        { "nome": "DoD (Definition of Done)", "classe": "tag-agile" },
-        { "nome": "RaodMap", "classe": "tag-agile" },
-        { "nome": "PDCA (Melhoria Contínua)", "classe": "tag-agile" },
-        { "nome": "Jira & Jira Align", "classe": "tag-biz" },
-        { "nome": "GIT (Controle de Versão)", "classe": "tag-pm" },
-        { "nome": "IA (Inteligência artificial)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "Gestão de Backlog", "classe": "tag-tech" },
-        { "nome": "Gestão de Contrato", "classe": "tag-tech" },
-        { "nome": "Gestão de Escopo", "classe": "tag-tech" },
-        { "nome": "Gestão de Mudanças", "classe": "tag-tech" },
-        { "nome": "Gestão de Pessoas", "classe": "tag-tech" },
-        { "nome": "Gestão de Prazos", "classe": "tag-tech" },
-        { "nome": "Gestão de Riscos", "classe": "tag-tech" },
-        { "nome": "Liderança", "classe": "tag-soft" },
-        { "nome": "Negociação", "classe": "tag-soft" },
-        { "nome": "Comunicação", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" }
-      ]
+      "skills_ids": [1, 4, 7, 10, 17, 15, 20, 35, 41, 50, 59, 60, 61, 62, 63, 64, 65, 75, 78, 79, 80]
     },
     {
       "cargo": [
@@ -201,37 +136,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Validação & Experimentação: Testes A/B, MVPs e prototipagem para coleta de dados reais e validação contínua de hipóteses com usuários. Comunicação & Adoção: Definição da estratégia de distribuição e comunicação de lançamentos para acelerar a adoção das soluções. Centralidade no Usuário: Mapeamento profundo de dores do público-alvo e engajamento ativo de champions (usuários promotores) para impulsionar o sucesso dos produtos."
       ],
-      "tags": [
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "Agile Coaching & Transformação Ágil", "classe": "tag-agile" },
-        { "nome": "Lean Inception (Facilitação e Execução)", "classe": "tag-agile" },
-        { "nome": "Redmine", "classe": "tag-biz" },
-        { "nome": "Bizagi Modeler (Mapeamento BPMN)", "classe": "tag-biz" },
-        { "nome": "Postgre (Consultas e Análise de Dados)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (Google Suite)", "classe": "tag-pm" },
-        { "nome": "metodologia (ECOPROD)", "classe": "tag-pm" },
-        { "nome": "Gestão de Backlog", "classe": "tag-tech" },
-        { "nome": "Gestão de Contrato", "classe": "tag-tech" },
-        { "nome": "Gestão de Escopo", "classe": "tag-tech" },
-        { "nome": "Gestão de Mudanças", "classe": "tag-tech" },
-        { "nome": "Gestão de Pessoas", "classe": "tag-tech" },
-        { "nome": "Gestão de Prazos", "classe": "tag-tech" },
-        { "nome": "Gestão de Riscos", "classe": "tag-tech" },
-        { "nome": "Histórias de Usuário (HU)", "classe": "tag-tech" },
-        { "nome": "Engenharia de Requisitos e Negócio (BABOK v3)", "classe": "tag-tech" },
-        { "nome": "UX, Wireframing & Prototipagem", "classe": "tag-tech" },
-        { "nome": "Design Thinking", "classe": "tag-tech" },
-        { "nome": "Liderança", "classe": "tag-soft" },
-        { "nome": "Liderança de Equipes Multidisciplinares", "classe": "tag-soft" },
-        { "nome": "Liderança Ágil Multi-projetos", "classe": "tag-soft" },
-        { "nome": "Negociação", "classe": "tag-soft" },
-        { "nome": "Comunicação", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" },
-        { "nome": "Adaptabilidade", "classe": "tag-soft" },
-        { "nome": "Facilitação", "classe": "tag-soft" },
-        { "nome": "Gestão de Mudanças Organizacionais", "classe": "tag-soft" }
-      ]
+      "skills_ids": [1, 7, 3, 21, 23, 37, 50, 51, 55, 59, 60, 61, 62, 63, 64, 65, 69, 70, 71, 72, 75, 76, 77, 78, 79, 80, 81, 82, 83]
     },
     {
       "cargo": [
@@ -263,24 +168,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Melhoria Contínua de Processos: Evolução dos frameworks operacionais com foco na redução de desperdícios e aumento do padrão de qualidade das entregas. Padronização de Entregáveis: Criação de diretrizes de produto que conectam a conformidade regulatória às necessidades dos usuários e áreas de negócio do Ministério."
       ],
-      "tags": [
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "Agile Coaching & Transformação Ágil", "classe": "tag-agile" },
-        { "nome": "QA (Teste)", "classe": "tag-agile" },
-        { "nome": "SAFe (Scaled Agile Framework)", "classe": "tag-agile" },
-        { "nome": "XP (Extreme Programming)", "classe": "tag-agile" },
-        { "nome": "COBIT & ITIL (Governança de TI)", "classe": "tag-agile" },
-        { "nome": "Compliance", "classe": "tag-agile" },
-        { "nome": "Taiga", "classe": "tag-biz" },
-        { "nome": "Bizagi Modeler (Mapeamento BPMN)", "classe": "tag-biz" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "Gestão Portfólio de Projetos", "classe": "tag-tech" },
-        { "nome": "Design Thinking", "classe": "tag-tech" },
-        { "nome": "Six Sigma (Yellow/White Belt)", "classe": "tag-tech" },
-        { "nome": "Comunicação", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" },
-        { "nome": "Adaptabilidade", "classe": "tag-soft" }
-      ]
+      "skills_ids": [1, 7, 14, 4, 5, 11, 12, 29, 23, 50, 66, 72, 73, 79, 80, 81]
     },
     {
       "cargo": [
@@ -317,26 +205,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Discovery & Validação Continuada: Combinação da estruturação técnica de requisitos com discovery prático para validação contínua de hipóteses antes do desenvolvimento em escala. Experimentação com MVPs: Aplicação de protótipos interativos, páginas de teste (MVPs) e testes A/B para coletar dados de comportamento e adaptar as soluções às reais necessidades dos usuários."
       ],
-      "tags": [
-        { "nome": "PMP / PMBOK (Gestão de Projetos Tradicional)", "classe": "tag-agile" },
-        { "nome": "Scrum (Framework Ágil Principal)", "classe": "tag-agile" },
-        { "nome": "Lean Principles & Value Streams", "classe": "tag-agile" },
-        { "nome": "Taiga", "classe": "tag-biz" },
-        { "nome": "MS Project", "classe": "tag-biz" },
-        { "nome": "Bizagi Modeler (Mapeamento BPMN)", "classe": "tag-biz" },
-        { "nome": "Visão do Projeto", "classe": "tag-biz" },
-        { "nome": "Gestão de Fábrica de Software", "classe": "tag-biz" },
-        { "nome": "Termo de Abertura do Projeto (TAP)", "classe": "tag-biz" },
-        { "nome": "Sistemas Operacionais (Windows)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "UC (casos de Uso)", "classe": "tag-tech" },
-        { "nome": "Engenharia de Requisitos e Negócio (BABOK v3)", "classe": "tag-tech" },
-        { "nome": "UX, Wireframing & Prototipagem", "classe": "tag-tech" },
-        { "nome": "Liderança", "classe": "tag-soft" },
-        { "nome": "Liderança de Equipes Multidisciplinares", "classe": "tag-soft" },
-        { "nome": "Liderança Ágil Multi-projetos", "classe": "tag-soft" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" }
-      ]
+      "skills_ids": [6, 1, 8, 29, 27, 23, 31, 32, 33, 49, 50, 67, 70, 71, 75, 76, 77, 80]
     },
     {
       "cargo": [
@@ -362,16 +231,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Prototipagem & Validação: Criação de protótipos de navegação e fluxos em SharePoint para validação prévia da usabilidade com os usuários finais. Qualidade: Acompanhamento de testes de homologação, garantia de usabilidade e suporte à estratégia de comunicação/treinamento para adoção das novas soluções pela equipe da DPU."
       ],
-      "tags": [
-        { "nome": "MS SharePoint (2010 / 2013)", "classe": "tag-pm" },
-        { "nome": "Desenvolvimento Web (Java Script, HTML, CSS)", "classe": "tag-pm" },
-        { "nome": "Engenharia de Requisitos e Negócio (BABOK v3)", "classe": "tag-tech" },
-        { "nome": "UC (casos de Uso)", "classe": "tag-tech" },
-        { "nome": "Profissionalismo", "classe": "tag-soft" },
-        { "nome": "Ética", "classe": "tag-soft" },
-        { "nome": "Negociação", "classe": "tag-soft" },
-        { "nome": "Comunicação", "classe": "tag-soft" }
-      ]
+      "skills_ids": [44, 47, 70, 67, 80, 85, 78, 79]
     },
     {
       "cargo": [
@@ -407,21 +267,7 @@
         "◼ Produto, Experimentação & Lançamentos:",
         "Conexão Estratégica: Alinhamento contínuo entre os entregáveis técnicos de projetos e os objetivos globais da organização. Estratégia de Rollout: Planejamento e coordenação do lançamento de novas soluções e sistemas, garantindo a transição suave de processos operacionais e a rápida adoção pelos usuários."
       ],
-      "tags": [
-        { "nome": "PMP / PMBOK (Gestão de Projetos Tradicional)", "classe": "tag-agile" },
-        { "nome": "XP (Extreme Programming)", "classe": "tag-agile" },
-        { "nome": "COBIT & ITIL (Governança de TI)", "classe": "tag-agile" },
-        { "nome": "QA (Teste)", "classe": "tag-agile" },
-        { "nome": "Bizagi Modeler (Mapeamento BPMN)", "classe": "tag-biz" },
-        { "nome": "Tableau", "classe": "tag-biz" },
-        { "nome": "MS Project", "classe": "tag-biz" },
-        { "nome": "MS SharePoint (2010 / 2013)", "classe": "tag-pm" },
-        { "nome": "Sistemas Operacionais (Windows)", "classe": "tag-pm" },
-        { "nome": "Sistemas ERP (SAP)", "classe": "tag-pm" },
-        { "nome": "Sistemas ERP (TOTVS)", "classe": "tag-pm" },
-        { "nome": "Coordenação", "classe": "tag-tech" },
-        { "nome": "Engenharia de Requisitos e Negócio (BABOK v3)", "classe": "tag-tech" }
-      ]
+      "skills_ids": [6, 5, 11, 14, 23, 25, 27, 44, 49, 53, 54, 68, 70]
     },
     {
       "cargo": [
@@ -459,19 +305,7 @@
         "Desenvolvimento & Evolução de Soluções: Programação e implementação de funcionalidades em Java Web e PHP, focando em usabilidade e resolução de dores dos usuários.",
         "Treinamento & Suporte ao Usuário: Condução de testes de aceitação, apoio na homologação e capacitação contínua de professores e colaboradores para garantir a plena adoção das ferramentas tecnológicas."
       ],
-      "tags": [
-        { "nome": "QA (Teste)", "classe": "tag-agile" },
-        { "nome": "SQL (Consultas e Análise de Dados)", "classe": "tag-pm" },
-        { "nome": "Sistemas Operacionais (Linux)", "classe": "tag-pm" },
-        { "nome": "Sistemas Operacionais (Windows)", "classe": "tag-pm" },
-        { "nome": "Suítes de Produtividade (MS Office)", "classe": "tag-pm" },
-        { "nome": "Suporte Técnico (Hardware, Software & redes)", "classe": "tag-pm" },
-        { "nome": "UC (casos de Uso)", "classe": "tag-tech" },
-        { "nome": "Engenharia de Requisitos e Negócio (BABOK v3)", "classe": "tag-tech" },
-        { "nome": "UX, Wireframing & Prototipagem", "classe": "tag-tech" },
-        { "nome": "Negociação", "classe": "tag-soft" },
-        { "nome": "Atendimento ao Usuário", "classe": "tag-soft" }
-      ]
+      "skills_ids": [14, 36, 48, 49, 50, 56, 67, 70, 71, 78, 87]
     },
     {
       "cargo": [
@@ -491,10 +325,7 @@
         "◼ Atuação:",
         "Zelar e fazer cumprir os direito e deveres da criança e do adolescente, noções avançadas do Estatuto da Criança e do Adolescente (ECA) e suas jurisprudências, Atividades Administrativas."
       ],
-      "tags": [
-        { "nome": "Atividades Administrativas", "classe": "tag" },
-        { "nome": "Atendimento ao Usuário", "classe": "tag-soft" }
-      ]
+      "skills_ids": [90, 87]
     },
     {
       "cargo": [
@@ -514,11 +345,7 @@
         "◼ Atuação:",
         "Atendente no setor de veículos da 39ª CIRETRAN Arapoti – PR, vistoria de veículos leitura de chassi, manutenção de rede, Suporte Servidor, arquivo, emplacamento, Atividades Administrativas."
       ],
-      "tags": [
-        { "nome": "Atividades Administrativas", "classe": "tag" },
-        { "nome": "Suporte Técnico (Hardware, Software & redes)", "classe": "tag-pm" },
-        { "nome": "Atendimento ao Usuário", "classe": "tag-soft" }
-      ]
+      "skills_ids": [90, 56, 87]
     },
     {
       "cargo": [
@@ -538,32 +365,7 @@
         "◼ Atuação:",
         "Instalação e Manutenção de Internet Via Rádio, Manutenção de rede, Assistência técnica de Microcomputadores, Instrutor de informática, Suporte Técnico, Atividades Administrativas."
       ],
-      "tags": [
-        { "nome": "Atividades Administrativas", "classe": "tag" },
-        { "nome": "Suporte Técnico (Hardware, Software & redes)", "classe": "tag-pm" },
-        { "nome": "Atendimento ao Usuário", "classe": "tag-soft" }
-      ]
+      "skills_ids": [90, 56, 87]
     }
-  ],
-  "rodape": {
-    "nome": "Glauco Kendi Ribeiro Itai",
-    "subtitulo": "Gerente de Projetos, Scrum Master e Product Owner",
-    "redesSociais": [
-      {
-        "plataforma": "LinkedIn",
-        "url": "https://www.linkedin.com/in/glaucokenditai/",
-        "icone": "fa-brands fa-linkedin"
-      },
-      {
-        "plataforma": "Instagram",
-        "url": "https://www.instagram.com/glaucokendi/?hl=pt-br",
-        "icone": "fa-brands fa-instagram"
-      },
-      {
-        "plataforma": "WhatsApp",
-        "url": "http://wa.me/+5543996429944",
-        "icone": "fa-brands fa-whatsapp"
-      }
-    ]
-  }
+  ]
 }

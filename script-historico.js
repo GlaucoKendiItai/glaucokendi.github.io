@@ -1,17 +1,45 @@
 document.addEventListener('DOMContentLoaded', () => {
-    fetch('dados-historico.json')
-        .then(response => {
-            if (!response.ok) {
-                throw new Error(`Erro de rede ao carregar JSON: ${response.status}`);
-            }
-            return response.json();
+    Promise.all([
+        fetch('dados-historico.json').then(res => {
+            if (!res.ok) throw new Error(`Erro ao carregar histórico: ${res.status}`);
+            return res.json();
+        }),
+        fetch('dados-skills.json').then(res => {
+            if (!res.ok) throw new Error(`Erro ao carregar skills: ${res.status}`);
+            return res.json();
         })
-        .then(data => {
-            renderizarTimeline(data.experiencias);
-            renderizarRodape(data.rodape);
+    ])
+        .then(([historicoData, skillsData]) => {
+            const mapaSkills = construirMapaSkills(skillsData);
+            renderizarTimeline(historicoData.experiencias, mapaSkills);
         })
         .catch(error => console.error('Erro ao inicializar histórico:', error));
 });
+
+/**
+ * Cria um dicionário (Map) associando cada skill.id ao seu nome e à classe_tag da sua categoria.
+ */
+function construirMapaSkills(skillsData) {
+    const mapaCategorias = new Map();
+    if (Array.isArray(skillsData.categorias)) {
+        skillsData.categorias.forEach(cat => {
+            mapaCategorias.set(cat.id, cat.classe_tag || 'tag');
+        });
+    }
+
+    const mapaSkills = new Map();
+    if (Array.isArray(skillsData.skills)) {
+        skillsData.skills.forEach(skill => {
+            mapaSkills.set(skill.id, {
+                id: skill.id,
+                nome: skill.nome,
+                classe: mapaCategorias.get(skill.categoria_id) || 'tag'
+            });
+        });
+    }
+
+    return mapaSkills;
+}
 
 const MESES_PT = {
     jan: 0, janeiro: 0,
@@ -136,7 +164,7 @@ function gerarLinhaDoTempoCargos(exp) {
     `;
 }
 
-function renderizarTimeline(experiencias) {
+function renderizarTimeline(experiencias, mapaSkills) {
     const timelineContainer = document.getElementById('timeline-container');
     if (!timelineContainer || !experiencias) return;
 
@@ -149,7 +177,6 @@ function renderizarTimeline(experiencias) {
         const clienteTexto = (exp.cliente && exp.cliente.trim() !== '') ? exp.cliente : 'Preencha';
         const cargoTexto = Array.isArray(exp.cargo) ? exp.cargo.join(' · ') : exp.cargo;
 
-        // Mantém o cálculo do período total da experiência no cabeçalho
         const mesesTotais = calcularDuracaoEmMeses(exp.periodo);
         const duracaoTotalFormatada = formatarTempoCompleto(mesesTotais);
 
@@ -159,8 +186,13 @@ function renderizarTimeline(experiencias) {
             ? exp.descricoes.map(desc => `<p class="job-description">${desc}</p>`).join('')
             : '';
 
-        const tagsHTML = exp.tags
-            ? exp.tags.map(tag => `<span class="tag-pill ${tag.classe}">${tag.nome}</span>`).join('')
+        // Resolve cada ID de skill para o objeto { id, nome, classe } vindo de dados-skills_2.json
+        const tagsHTML = Array.isArray(exp.skills_ids)
+            ? exp.skills_ids
+                .map(id => mapaSkills.get(id))
+                .filter(Boolean)
+                .map(skill => `<span class="tag-pill ${skill.classe}" data-skill-id="${skill.id}">${skill.nome}</span>`)
+                .join('')
             : '';
 
         itemDiv.innerHTML = `
@@ -185,26 +217,4 @@ function renderizarTimeline(experiencias) {
 
         timelineContainer.appendChild(itemDiv);
     });
-}
-
-function renderizarRodape(rodape) {
-    if (!rodape) return;
-
-    const footerNome = document.getElementById('footer-nome');
-    const footerTitulo = document.getElementById('footer-titulo');
-    const footerSocial = document.getElementById('footer-social-container');
-
-    if (footerNome) footerNome.textContent = rodape.nome;
-    if (footerTitulo) footerTitulo.textContent = rodape.subtitulo;
-
-    if (footerSocial && rodape.redesSociais) {
-        footerSocial.innerHTML = '';
-        rodape.redesSociais.forEach(rede => {
-            footerSocial.innerHTML += `
-                <a href="${rede.url}" target="_blank" class="social-btn">
-                    <i class="${rede.icone}"></i> ${rede.plataforma}
-                </a>
-            `;
-        });
-    }
 }
